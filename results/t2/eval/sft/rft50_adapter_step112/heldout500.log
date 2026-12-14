@@ -1,0 +1,23 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 71.04it/s]
+greedy heldout500 (500 problems, chunks of 50):   0%|          | 0/10 [00:00<?, ?it/s]50/50
+greedy heldout500 (500 problems, chunks of 50):  10%|█         | 1/10 [00:28<04:13, 28.15s/it]50/50
+greedy heldout500 (500 problems, chunks of 50):  20%|██        | 2/10 [01:21<05:41, 42.74s/it]50/50
+greedy heldout500 (500 problems, chunks of 50):  30%|███       | 3/10 [02:15<05:35, 47.88s/it]50/50
+greedy heldout500 (500 problems, chunks of 50):  40%|████      | 4/10 [03:10<05:05, 50.93s/it]50/50
+greedy heldout500 (500 problems, chunks of 50):  50%|█████     | 5/10 [03:36<03:29, 41.85s/it]50/50
+greedy heldout500 (500 problems, chunks of 50):  60%|██████    | 6/10 [04:16<02:44, 41.10s/it]50/50
+50/50
+greedy heldout500 (500 problems, chunks of 50):  80%|████████  | 8/10 [04:57<01:02, 31.16s/it]50/50
+greedy heldout500 (500 problems, chunks of 50):  90%|█████████ | 9/10 [05:20<00:28, 28.90s/it]50/50
+greedy heldout500 (500 problems, chunks of 50): 100%|██████████| 10/10 [05:44<00:00, 27.68s/it]greedy heldout500 (500 problems, chunks of 50): 100%|██████████| 10/10 [05:44<00:00, 34.48s/it]
+{
+ "acc_strict": 0.738,
+ "acc_lenient": 0.746,
+ "format_rate": 0.796,
+ "mean_steps": 2.756,
+ "mean_gen_tokens": 131.146,
+ "truncation_rate": 0.008,
+ "acc_chosen": 0.746,
+ "seconds": 344.8
+}

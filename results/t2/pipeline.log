@@ -1,0 +1,115 @@
+[05:09] sample results/t2/base_train300_n20
+[06:00]   done 0.56
+[06:00] sample results/t2/sft_train1500_n8
+[08:33]   done 0.8033333333333333
+[08:49] check: base heldout500 0.41  sft heldout500 0.698
+[08:49] train sft rft50
+[08:58]   sft rft50 adapter_step50 heldout500 0.734
+[09:04]   sft rft50 adapter_step100 heldout500 0.74
+[09:11]   sft rft50 adapter_step112 heldout500 0.746
+[09:11]   sft rft50 BEST checkpoints/t2/sft/rft50/adapter_step112 0.746
+[09:11] train sft rmx50
+[09:23]   sft rmx50 adapter_step50 heldout500 0.75
+[09:30]   sft rmx50 adapter_step100 heldout500 0.714
+[09:38]   sft rmx50 adapter_step149 heldout500 0.556
+[09:38]   sft rmx50 BEST checkpoints/t2/sft/rmx50/adapter_step50 0.75
+[09:38] train sft tamed
+[09:50]   sft tamed adapter_step25 heldout500 0.72
+[09:56]   sft tamed adapter_step50 heldout500 0.758
+[10:02]   sft tamed adapter_step75 heldout500 0.736
+[10:08]   sft tamed adapter_step100 heldout500 0.72
+[10:14]   sft tamed adapter_step125 heldout500 0.728
+[10:19]   sft tamed adapter_step149 heldout500 0.734
+[10:19]   sft tamed BEST checkpoints/t2/sft/tamed/adapter_step50 0.758
+[10:19] train base rft50
+[10:31]   base rft50 adapter_step50 heldout500 0.45
+[10:40]   base rft50 adapter_step100 heldout500 0.488
+[10:48]   base rft50 adapter_step110 heldout500 0.474
+[10:48]   base rft50 BEST checkpoints/t2/base/rft50/adapter_step100 0.488
+[10:48] train base rmx50
+[11:01]   base rmx50 adapter_step50 heldout500 0.484
+[11:10]   base rmx50 adapter_step100 heldout500 0.466
+[11:19]   base rmx50 adapter_step149 heldout500 0.474
+[11:19]   base rmx50 BEST checkpoints/t2/base/rmx50/adapter_step50 0.484
+[11:19] train base tamed
+[11:33]   base tamed adapter_step25 heldout500 0.412
+[11:42]   base tamed adapter_step50 heldout500 0.478
+[11:51]   base tamed adapter_step75 heldout500 0.476
+[12:00]   base tamed adapter_step100 heldout500 0.478
+[12:09]   base tamed adapter_step125 heldout500 0.452
+[12:18]   base tamed adapter_step149 heldout500 0.456
+[12:18]   base tamed BEST checkpoints/t2/base/tamed/adapter_step50 0.478
+[12:18] train rft checkpoints/t2/sft/c_gold_all
+[12:57]   7310 training solutions from 1380/1380 questions; label=all
+[12:57] train rft checkpoints/t2/sft/c_correct
+[13:10]   2462 training solutions from 1140/1140 questions; label=all
+[13:10] train rft checkpoints/t2/sft/c_wrong
+[13:23]   2462 training solutions from 1140/1140 questions; label=all
+[13:23] train rft checkpoints/t2/sft/c_rand_a
+[13:36]   2462 training solutions from 1140/1140 questions; label=all
+[13:36] train rft checkpoints/t2/sft/c_rand_b
+[13:49]   2462 training solutions from 1140/1140 questions; label=all
+[13:49] train rft checkpoints/t2/sft/labelfree
+[14:29]   7830 training solutions from 1500/1500 questions; label=majority; majority correct on 1205
+[14:29] train rft checkpoints/t2/base/c_gold_all
+[14:41]   2204 training solutions from 688/688 questions; label=all
+[14:41] train rft checkpoints/t2/base/c_correct
+[14:49]   1484 training solutions from 676/676 questions; label=all
+[14:49] train rft checkpoints/t2/base/c_wrong
+[14:57]   1484 training solutions from 676/676 questions; label=all
+[14:57] train rft checkpoints/t2/base/c_rand_a
+[15:04]   1484 training solutions from 676/676 questions; label=all
+[15:04] train rft checkpoints/t2/base/c_rand_b
+[15:12]   1484 training solutions from 676/676 questions; label=all
+[15:12] train rft checkpoints/t2/base/labelfree
+[15:28]   3019 training solutions from 1000/1000 questions; label=majority; majority correct on 455
+[15:35]   sft con lambda 0.25 heldout500 0.708
+[15:43]   sft con lambda 0.5 heldout500 0.726
+[15:51]   sft con lambda 1 heldout500 0.754
+[15:59]   sft con lambda 2 heldout500 0.75
+[15:59] sft con picked lambda 1
+[16:06]   sft rftcon lambda 0.25 heldout500 0.76
+[16:11]   sft rftcon lambda 0.5 heldout500 0.778
+[16:17]   sft rftcon lambda 1 heldout500 0.77
+[16:24]   sft rftcon lambda 2 heldout500 0.754
+[16:24] sft rftcon picked lambda 0.5
+[16:31]   sft rftrand lambda 0.25 heldout500 0.756
+[16:38]   sft rftrand lambda 0.5 heldout500 0.756
+[16:44]   sft rftrand lambda 1 heldout500 0.736
+[16:51]   sft rftrand lambda 2 heldout500 0.68
+[16:51] sft rftrand picked lambda 0.25
+[17:00]   base con lambda 0.25 heldout500 0.462
+[17:08]   base con lambda 0.5 heldout500 0.462
+[17:17]   base con lambda 1 heldout500 0.5
+[17:25]   base con lambda 2 heldout500 0.512
+[17:25] base con picked lambda 2
+[17:33]   base rftcon lambda 0.25 heldout500 0.506
+[17:40]   base rftcon lambda 0.5 heldout500 0.494
+[17:47]   base rftcon lambda 1 heldout500 0.512
+[17:53]   base rftcon lambda 2 heldout500 0.512
+[17:53] base rftcon picked lambda 1
+[18:01]   base rftrand lambda 0.25 heldout500 0.504
+[18:10]   base rftrand lambda 0.5 heldout500 0.478
+[18:17]   base rftrand lambda 1 heldout500 0.482
+[18:26]   base rftrand lambda 2 heldout500 0.448
+[18:26] base rftrand picked lambda 0.25
+[18:50] FULL TEST base start 0.37907505686125853
+[19:13] FULL TEST base rft 0.4291129643669447
+[19:36] FULL TEST base labelfree 0.40788476118271416
+[19:57] FULL TEST base rft50 0.42380591357088704
+[20:19] FULL TEST base rmx50 0.400303260045489
+[20:44] FULL TEST base tamed 0.42380591357088704
+[21:06] FULL TEST base con_l2 0.44655041698256254
+[21:28] FULL TEST base rftrand_l0.25 0.43290371493555724
+[21:49] FULL TEST base rftcon_l1 0.43669446550416985
+[22:10] FULL TEST sft start 0.5822592873388931
+[22:29] FULL TEST sft rft 0.620166793025019
+[22:49] FULL TEST sft labelfree 0.6163760424564063
+[23:07] FULL TEST sft rft50 0.6110689916603488
+[23:28] FULL TEST sft rmx50 0.6368460955269143
+[23:47] FULL TEST sft tamed 0.6103108415466262
+[00:05] FULL TEST sft con_l1 0.6254738438210766
+[00:26] FULL TEST sft rftrand_l0.25 0.6163760424564063
+[00:45] FULL TEST sft rftcon_l0.5 0.620166793025019
+[01:09] FULL TEST sft instruct 0.6808188021228203
+[01:09] === ALL DONE

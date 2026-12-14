@@ -36,6 +36,35 @@ data/        downloaded splits (gitignored)
 results/     generations + metrics per run
 ```
 
+## Training methods, one setup (Table 2)
+
+Every cell was retrained on one GCP L4 and scored on the full GSM8K test (1,319) with the same decoder: HF greedy,
+float32, 512 new tokens, Base with plain prompt + " Let's think step by step.", SFT with the chat format.
+Checkpoints and λ were chosen on heldout500 (train 6500-6999), never on test. p = paired McNemar (exact binomial).
+Pipeline: [scripts/t2_all.sh](scripts/t2_all.sh); tests: `python -m analysis.table2_paired results/t2/eval`;
+per-checkpoint and per-λ heldout scores in [results/t2/pipeline.log](results/t2/pipeline.log).
+
+| Method | Base | p vs Base | p vs RFT | SFT | p vs SFT | p vs RFT |
+|---|---|---|---|---|---|---|
+| Starting model | 37.9 |  |  | 58.2 |  |  |
+| RFT (all correct samples) | 42.9 | <0.001 |  | 62.0 | 0.001 |  |
+| RFT, label-free (majority vote) | 40.8 | 0.009 | 0.029 | 61.6 | 0.003 | 0.74 |
+| RFT on 50 problems | 42.4 | <0.001 | 0.67 | 61.1 | 0.023 | 0.45 |
+| ReasonMaxxer, 50 problems | 40.0 | 0.14 | 0.038 | 63.7 | <0.001 | 0.19 |
+| ReasonMaxxer, tamed | 42.4 | 0.001 | 0.70 | 61.0 | 0.016 | 0.40 |
+| correct − wrong only | 44.7 (λ 2) | <0.001 | 0.17 | 62.5 (λ 1) | <0.001 | 0.69 |
+| RFT + random split | 43.3 (λ 0.25) | <0.001 | 0.66 | 61.6 (λ 0.25) | 0.003 | 0.67 |
+| RFT + (correct − wrong) | 43.7 (λ 1) | <0.001 | 0.52 | 62.0 (λ 0.5) | 0.002 | 1.00 |
+| Instruct (full RL pipeline) | | | | 68.1 | <0.001 | <0.001 |
+
+Takeaways:
+- Every training method beats its starting model (except ReasonMaxxer on Base, p = 0.14): +3 to +7 points on Base,
+  +3 to +5.5 on SFT.
+- None beats plain RFT significantly. Label-free RFT and ReasonMaxxer on Base are significantly *worse* than RFT.
+- RFT + (correct − wrong) on SFT reached 64.1 in the milestone; here, with λ picked on heldout500, it equals RFT (62.0).
+  The contrast direction does not reliably add to RFT.
+- All cells stay 4-7 points below Instruct (68.1, p < 0.001): cheap fine-tuning recovers about 30-55% of the SFT-to-Instruct gain (9.9 points).
+
 ## Inference-time methods
 
 We screen training-free methods on OLMo 2 1B Base (zero-shot, GSM8K dev split, 200 problems)

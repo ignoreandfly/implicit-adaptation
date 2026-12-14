@@ -1,0 +1,6 @@
+sft rft50 checkpoints/t2/sft/rft50/adapter_step112 0.746
+sft rmx50 checkpoints/t2/sft/rmx50/adapter_step50 0.75
+sft tamed checkpoints/t2/sft/tamed/adapter_step50 0.758
+base rft50 checkpoints/t2/base/rft50/adapter_step100 0.488
+base rmx50 checkpoints/t2/base/rmx50/adapter_step50 0.484
+base tamed checkpoints/t2/base/tamed/adapter_step50 0.478

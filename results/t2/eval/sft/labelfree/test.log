@@ -1,0 +1,40 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 71.09it/s]
+greedy test (1319 problems, chunks of 50):   0%|          | 0/27 [00:00<?, ?it/s]50/50
+greedy test (1319 problems, chunks of 50):   4%|▎         | 1/27 [00:56<24:27, 56.44s/it]50/50
+greedy test (1319 problems, chunks of 50):   7%|▋         | 2/27 [01:25<16:55, 40.61s/it]50/50
+greedy test (1319 problems, chunks of 50):  11%|█         | 3/27 [02:22<19:12, 48.02s/it]50/50
+greedy test (1319 problems, chunks of 50):  15%|█▍        | 4/27 [03:18<19:36, 51.17s/it]50/50
+greedy test (1319 problems, chunks of 50):  19%|█▊        | 5/27 [03:39<14:44, 40.20s/it]50/50
+greedy test (1319 problems, chunks of 50):  22%|██▏       | 6/27 [04:33<15:39, 44.72s/it]50/50
+greedy test (1319 problems, chunks of 50):  26%|██▌       | 7/27 [05:28<16:07, 48.38s/it]50/50
+greedy test (1319 problems, chunks of 50):  30%|██▉       | 8/27 [06:21<15:46, 49.82s/it]50/50
+greedy test (1319 problems, chunks of 50):  33%|███▎      | 9/27 [07:05<14:24, 48.03s/it]50/50
+greedy test (1319 problems, chunks of 50):  37%|███▋      | 10/27 [08:03<14:23, 50.82s/it]50/50
+greedy test (1319 problems, chunks of 50):  41%|████      | 11/27 [08:56<13:47, 51.69s/it]50/50
+greedy test (1319 problems, chunks of 50):  44%|████▍     | 12/27 [09:21<10:50, 43.39s/it]50/50
+greedy test (1319 problems, chunks of 50):  48%|████▊     | 13/27 [09:43<08:39, 37.13s/it]50/50
+greedy test (1319 problems, chunks of 50):  52%|█████▏    | 14/27 [10:07<07:09, 33.05s/it]50/50
+greedy test (1319 problems, chunks of 50):  56%|█████▌    | 15/27 [10:41<06:39, 33.30s/it]50/50
+greedy test (1319 problems, chunks of 50):  59%|█████▉    | 16/27 [11:35<07:16, 39.72s/it]50/50
+greedy test (1319 problems, chunks of 50):  63%|██████▎   | 17/27 [12:31<07:24, 44.50s/it]50/50
+greedy test (1319 problems, chunks of 50):  67%|██████▋   | 18/27 [12:58<05:52, 39.12s/it]50/50
+greedy test (1319 problems, chunks of 50):  70%|███████   | 19/27 [13:54<05:53, 44.25s/it]50/50
+greedy test (1319 problems, chunks of 50):  74%|███████▍  | 20/27 [14:29<04:50, 41.48s/it]50/50
+greedy test (1319 problems, chunks of 50):  78%|███████▊  | 21/27 [14:58<03:46, 37.67s/it]50/50
+greedy test (1319 problems, chunks of 50):  81%|████████▏ | 22/27 [15:31<03:01, 36.37s/it]50/50
+greedy test (1319 problems, chunks of 50):  85%|████████▌ | 23/27 [16:26<02:47, 41.83s/it]50/50
+greedy test (1319 problems, chunks of 50):  89%|████████▉ | 24/27 [17:25<02:21, 47.07s/it]50/50
+greedy test (1319 problems, chunks of 50):  93%|█████████▎| 25/27 [18:01<01:27, 43.63s/it]50/50
+greedy test (1319 problems, chunks of 50):  96%|█████████▋| 26/27 [18:57<00:47, 47.51s/it]19/19
+greedy test (1319 problems, chunks of 50): 100%|██████████| 27/27 [19:09<00:00, 42.57s/it]
+{
+ "acc_strict": 0.607,
+ "acc_lenient": 0.616,
+ "format_rate": 0.757,
+ "mean_steps": 2.756,
+ "mean_gen_tokens": 140.344,
+ "truncation_rate": 0.011,
+ "acc_chosen": 0.616,
+ "seconds": 1149.4
+}
