@@ -1,0 +1,23 @@
+# Calculator rule (adapters/calculator.py) on top of rules G. scripts/calc_runs.sh, one GCP L4, HF greedy (bf16),
+# chat template + answer-format instruction, 400 new tokens; G rerun in the same job so each comparison is paired.
+# Lines copied from logs/calc.log on the VM (2026-12-17). Columns: model, test set, config, accuracy, mean tokens,
+# share of outputs < 15 tokens, EOS rate, chat-tag leak rate, seconds.
+# SVAMP / ARC use the public HF splits (tasks/extra_data.py); G's SVAMP score differs from the report's (1B 27.3 vs
+# 31.7), so the SVAMP problems likely differ from the report's 300. 7B ARC was stopped before it finished.
+model	set	config	acc	mean_tok	short	eos	leak	sec
+1b	gsm8k_test	none	0.175	112	0.39	0.86	0.09	753
+1b	gsm8k_test	G	0.289	152	0.07	0.97	0.04	704
+1b	gsm8k_test	G+calc	0.302	151	0.07	0.97	0.04	744
+1b	gsm8k_test	calc	0.191	111	0.39	0.86	0.09	795
+1b	svamp	none	0.267	76	0.43	0.88	0.13	163
+1b	svamp	G	0.273	128	0.12	0.95	0.14	155
+1b	svamp	G+calc	0.303	128	0.12	0.95	0.14	159
+1b	svamp	calc	0.280	76	0.43	0.88	0.13	174
+1b	arc_test	none	0.180	127	0.25	0.76	0.16	673
+1b	arc_test	G	0.170	120	0.11	0.92	0.09	661
+1b	arc_test	G+calc	0.170	121	0.11	0.92	0.09	697
+1b	arc_test	calc	0.180	127	0.25	0.76	0.16	715
+7b	gsm8k_test	G	0.723	194	0.00	0.98	0.00	3143
+7b	gsm8k_test	G+calc	0.734	191	0.00	0.98	0.00	3148
+7b	svamp	G	0.717	141	0.00	0.99	0.00	534
+7b	svamp	G+calc	0.707	141	0.00	0.99	0.00	558
