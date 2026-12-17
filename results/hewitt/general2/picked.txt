@@ -1,0 +1,5 @@
+0.5091 {"ans_pen": -2, "astop_post": 5, "astop_pre": -10, "div": 1.5, "tok_down": -4, "tok_up": 1} {"1b/arc_dev": 0.17725752508361203, "1b/gsm8k_dev": 0.325, "1b/svamp_dev": 0.38333333333333336, "7b/arc_dev": 0.6989966555183946, "7b/gsm8k_dev": 0.77, "7b/svamp_dev": 0.7}
+0.5088 {"ans_pen": -2, "astop_post": 10, "astop_pre": -10, "div": 1.5, "tok_down": -4, "tok_up": 1} {"1b/arc_dev": 0.1605351170568562, "1b/gsm8k_dev": 0.325, "1b/svamp_dev": 0.39, "7b/arc_dev": 0.6989966555183946, "7b/gsm8k_dev": 0.775, "7b/svamp_dev": 0.7033333333333334}
+0.4718 {"ans_pen": -2, "div": 1.5, "tok_down": -4, "tok_up": 1} {"1b/arc_dev": 0.14046822742474915, "1b/gsm8k_dev": 0.325, "1b/svamp_dev": 0.38333333333333336, "7b/arc_dev": 0.5150501672240803, "7b/gsm8k_dev": 0.77, "7b/svamp_dev": 0.6966666666666667}
+0.4660 {"ans_pen": -2, "div": 1.5, "eos_c": 15, "eos_l0": 100, "tok_down": -4, "tok_up": 1} {"1b/arc_dev": 0.15719063545150502, "1b/gsm8k_dev": 0.33, "1b/svamp_dev": 0.37666666666666665, "7b/arc_dev": 0.6421404682274248, "7b/gsm8k_dev": 0.62, "7b/svamp_dev": 0.67}
+PICKED {"ans_pen": -2, "astop_post": 5, "astop_pre": -10, "div": 1.5, "tok_down": -4, "tok_up": 1}

@@ -1,0 +1,22 @@
+{
+  "acc_lenient": 0.20621683093252463,
+  "acc_strict": 0.19863532979529946,
+  "eos_rate": 0.7937831690674754,
+  "mean_tok": 152.47536012130402,
+  "short_rate": 0.16906747536012132,
+  "leak_rate": 0.1516300227445034,
+  "cfg": {
+    "steer": "none1b",
+    "band": 0,
+    "alpha": 8.0
+  },
+  "split": "test",
+  "model": "olmo2-1b-base",
+  "adapter": null,
+  "n": 1319,
+  "format": "chat",
+  "prefix": "",
+  "task": "gsm8k",
+  "instruction": "default",
+  "seconds": 430
+}

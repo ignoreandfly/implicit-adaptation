@@ -1,0 +1,53 @@
+25/300
+50/300
+75/300
+100/300
+125/300
+150/300
+175/300
+200/300
+225/300
+250/300
+275/300
+300/300
+single                       0.684
+majority                     0.743
+oracle                       0.873
+eba                          0.720
+eba_mean                     0.690
+centroid                     0.723
+borda0.5:self_certainty      0.740
+borda1.0:self_certainty      0.740
+dc10:dc_lowest               0.703
+dc90:dc_lowest               0.760
+dc10:dc_bottom10             0.707
+dc90:dc_bottom10             0.760
+dc10:dc_tail                 0.713
+dc90:dc_tail                 0.757
+best:neg_entropy             0.707
+best:self_certainty          0.707
+best:answer_conf             0.637
+best:dtr                     0.670
+best:dtr50                   0.687
+best:dc_lowest               0.703
+best:dc_bottom10             0.707
+best:dc_tail                 0.713
+best:neg_length              0.707
+top50:neg_entropy            0.747
+top50:self_certainty         0.743
+top50:answer_conf            0.730
+top50:dtr                    0.720
+top50:dtr50                  0.713
+top50:dc_lowest              0.747
+top50:dc_bottom10            0.747
+top50:dc_tail                0.737
+top50:neg_length             0.753
+wvote:neg_entropy            0.760
+wvote:self_certainty         0.757
+wvote:answer_conf            0.743
+wvote:dtr                    0.740
+wvote:dtr50                  0.733
+wvote:dc_lowest              0.757
+wvote:dc_bottom10            0.757
+wvote:dc_tail                0.757
+wvote:neg_length             0.760

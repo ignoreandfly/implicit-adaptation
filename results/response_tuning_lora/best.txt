@@ -1,0 +1,4 @@
+1b response /home/sb5435/ia_ckpt/rt_lora/1b_response_e7 0.32
+1b instruction /home/sb5435/ia_ckpt/rt_lora/1b_instruction_e7 0.41
+7b response /home/sb5435/ia_ckpt/rt_lora/7b_response_e5 0.725
+7b instruction /home/sb5435/ia_ckpt/rt_lora/7b_instruction_e5 0.73

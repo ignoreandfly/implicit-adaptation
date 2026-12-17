@@ -1,0 +1,156 @@
+{
+ "base": {
+  "problems": 109,
+  "agreement_by_kind": {
+   "word": 0.873,
+   "space": 0.927,
+   "number": 0.937,
+   "punct": 0.806,
+   "operator": 0.913
+  },
+  "positions_by_kind": {
+   "word": 7908,
+   "space": 1806,
+   "number": 2151,
+   "punct": 1311,
+   "operator": 1446
+  },
+  "first_divergence": {
+   "n": 109,
+   "rank": {
+    "2": 0.174,
+    "3-5": 0.312,
+    "6-20": 0.404,
+    "21-100": 0.101,
+    ">100": 0.009
+   },
+   "median_gap": 1.69,
+   "median_p_top": 0.154,
+   "confident_wrong(p_top>0.8)": 0.0
+  },
+  "first_divergence_kind": {
+   "word": 104,
+   "punct": 3,
+   "space": 2
+  },
+  "first_number_divergence": {
+   "n": 63,
+   "rank": {
+    "2": 0.667,
+    "3-5": 0.159,
+    "6-20": 0.079,
+    "21-100": 0.032,
+    ">100": 0.063
+   },
+   "median_gap": 1.2,
+   "median_p_top": 0.626,
+   "confident_wrong(p_top>0.8)": 0.286
+  },
+  "all_number_divergences": {
+   "n": 135,
+   "rank": {
+    "2": 0.563,
+    "3-5": 0.222,
+    "6-20": 0.096,
+    "21-100": 0.074,
+    ">100": 0.044
+   },
+   "median_gap": 1.38,
+   "median_p_top": 0.626,
+   "confident_wrong(p_top>0.8)": 0.267
+  },
+  "number_div_base_top_is_number": 0.919,
+  "number_div_sft_in_context": 0.674,
+  "number_div_base_top_in_context": 0.63,
+  "word_divergences": {
+   "n": 1003,
+   "rank": {
+    "2": 0.603,
+    "3-5": 0.27,
+    "6-20": 0.106,
+    "21-100": 0.02,
+    ">100": 0.001
+   },
+   "median_gap": 0.97,
+   "median_p_top": 0.469,
+   "confident_wrong(p_top>0.8)": 0.06
+  }
+ },
+ "base+rules": {
+  "problems": 81,
+  "agreement_by_kind": {
+   "word": 0.853,
+   "space": 0.894,
+   "number": 0.935,
+   "punct": 0.737,
+   "operator": 0.899
+  },
+  "positions_by_kind": {
+   "word": 6413,
+   "space": 1459,
+   "number": 1705,
+   "punct": 1032,
+   "operator": 1123
+  },
+  "first_divergence": {
+   "n": 81,
+   "rank": {
+    "2": 0.235,
+    "3-5": 0.284,
+    "6-20": 0.383,
+    "21-100": 0.086,
+    ">100": 0.012
+   },
+   "median_gap": 1.84,
+   "median_p_top": 0.166,
+   "confident_wrong(p_top>0.8)": 0.012
+  },
+  "first_divergence_kind": {
+   "word": 78,
+   "space": 1,
+   "punct": 2
+  },
+  "first_number_divergence": {
+   "n": 50,
+   "rank": {
+    "2": 0.72,
+    "3-5": 0.14,
+    "6-20": 0.08,
+    "21-100": 0.06,
+    ">100": 0.0
+   },
+   "median_gap": 1.12,
+   "median_p_top": 0.627,
+   "confident_wrong(p_top>0.8)": 0.16
+  },
+  "all_number_divergences": {
+   "n": 111,
+   "rank": {
+    "2": 0.577,
+    "3-5": 0.198,
+    "6-20": 0.126,
+    "21-100": 0.081,
+    ">100": 0.018
+   },
+   "median_gap": 1.38,
+   "median_p_top": 0.579,
+   "confident_wrong(p_top>0.8)": 0.225
+  },
+  "number_div_base_top_is_number": 0.928,
+  "number_div_sft_in_context": 0.721,
+  "number_div_base_top_in_context": 0.514,
+  "word_divergences": {
+   "n": 945,
+   "rank": {
+    "2": 0.601,
+    "3-5": 0.285,
+    "6-20": 0.095,
+    "21-100": 0.018,
+    ">100": 0.001
+   },
+   "median_gap": 0.94,
+   "median_p_top": 0.475,
+   "confident_wrong(p_top>0.8)": 0.07
+  }
+ }
+}

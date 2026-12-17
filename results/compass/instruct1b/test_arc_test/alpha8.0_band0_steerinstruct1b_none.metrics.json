@@ -1,0 +1,22 @@
+{
+  "acc_lenient": 0.39078498293515357,
+  "acc_strict": 0.39078498293515357,
+  "eos_rate": 0.9889078498293515,
+  "mean_tok": 97.3839590443686,
+  "short_rate": 0.005972696245733789,
+  "leak_rate": 0.0,
+  "cfg": {
+    "steer": "instruct1b_none",
+    "band": 0,
+    "alpha": 8.0
+  },
+  "split": "test",
+  "model": "olmo2-1b-instruct",
+  "adapter": null,
+  "n": 1172,
+  "format": "chat",
+  "prefix": "",
+  "task": "arc",
+  "instruction": "default",
+  "seconds": 305
+}

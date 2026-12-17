@@ -1,0 +1,530 @@
+\documentclass{article}
+
+\PassOptionsToPackage{numbers}{natbib}
+\usepackage[final]{neurips_2019}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{xparse}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+
+\newif\ifshowinstructions
+% \showinstructionstrue
+% HIDE INSTRUCTIONS: uncomment the next line before compiling your submission.
+\showinstructionsfalse
+
+\newcommand{\note}[1]{\ifshowinstructions#1\fi}
+\NewDocumentEnvironment{instructions}{+b}
+  {\ifshowinstructions #1\par\fi}
+  {}
+
+\NewDocumentCommand{\projecttitle}{m m m O{} O{}}{%
+  \title{%
+    #1\\[0.7em]
+    {\normalsize\normalfont
+      Columbia COMS 4705 Final Project
+    }\\[0.8em]
+    \parbox{0.95\textwidth}{%
+      \normalfont\small\centering
+
+      \textbf{Keywords:} \textit{#2}
+      \par\vspace{0.4em}
+
+      \textbf{TA Mentor:} #3%
+
+      \if\relax\detokenize{#4}\relax\else
+        \par\vspace{0.4em}
+        \textbf{External Collaborators:} #4%
+      \fi
+
+      \if\relax\detokenize{#5}\relax\else
+        \par\vspace{0.4em}
+        \textbf{Sharing Project:} #5%
+      \fi
+      \par
+    }%
+  }%
+}
+
+%%%%%%
+
+\projecttitle
+  {Implicit Adaptation for Reasoning: \\ How Much of Post-Training Can a Base Model Recover Without Training?}
+  {implicit instruction tuning, reasoning, decoding-time adaptation, post-training}
+  {Rohun Agrawal} % The TA who graded your proposal.
+  [] % Optional: collaborators at Columbia who are not COMS 4705 students. Leave empty if not applicable.
+  [] % Optional: another class with which you are sharing this project. Leave empty if not applicable.
+
+\author{
+  Siddhant Bharadwaj \\
+  Department of Computer Science \\
+  Columbia University \\
+  \texttt{sb5435@columbia.edu} \\
+  \And
+  Tanmay Gupta \\
+  Department of Computer Science \\
+  Columbia University \\
+  \texttt{tg3026@columbia.edu} \\
+}
+
+
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+  Post-training, ending in reinforcement learning (RL), greatly improves how well language models reason,
+  but it needs many sampled solutions and a reward. Yet base models often already contain the answer:
+  OLMo 2 1B Base solves 17\% of GSM8K problems greedily, but at least one of 64 samples is correct on 85\%.
+  We ask how much of the post-training gain can be recovered in a single greedy pass without RL.
+  Following work on implicit instruction tuning, we test deliberately weak forms of adaptation on OLMo 2
+  Base at 1B and 7B, on GSM8K, SVAMP and ARC-Challenge: a frozen adapter of three hand-written decoding
+  rules, and fine-tuning on answers without their questions. One rule set, chosen once on dev data,
+  improves every Base model on every dataset and closes a quarter (1B) and a third (7B) of the GSM8K gap
+  to the fully post-trained model, more than a learned activation-steering baseline. Response tuning
+  matches instruction tuning at 1B. An analysis of model outputs shows that the recovered gain is
+  behaviour: reasoning before answering, then stopping. What remains is selection: at most of its
+  errors, Base ranks the correct number second, and fixed rules cannot choose it.
+\end{abstract}
+
+
+\begin{instructions}
+\note{This template is built on NeurIPS 2019 template\footnote{\url{https://www.overleaf.com/latex/templates/neurips-2019/tprktwxmqmgk}} and adapted from Stanford CS224N Natural Language Processing with Deep Learning.
+You can access sample reports from CS224N course here: \href{https://drive.google.com/open?id=18Lt8cBaCE9g7HpqhjPINL26Y78Ek3i2U}{[1]}, 
+\href{https://drive.google.com/open?id=1sfkHtKyvrdtA5OnKDx_wgvCNHMdeBy5G}{[2]}.
+}
+
+\textbf{About this document.} This is both the final project report template and its instructions.  Each team must submit one report that is 6--8 pages long, excluding references. The title, abstract, figures, and tables are \textbf{included} in the page limit. Figures and tables should be placed where appropriate and referenced in the main text. Do not insert a page break after the abstract using commands such as \texttt{\textbackslash newpage} or \texttt{\textbackslash clearpage}. The final report is worth 35\% of your overall grade. The page limit is strict: we will not grade any content beyond page 8. Please do not include an appendix. Clear and concise communication is part of the assignment requirements.
+
+\textbf{Submission instructions.} Submit the report and code to Gradescope. Your report must be a PDF file created using this template. Only one submission should be submitted for each team. Make sure to tag all of your team members -- only tagged team members will receive credit. Replace the instructions in each section with your own writing, and delete any remaining instructions before submitting. To hide all instructions at once, uncomment the line marked \texttt{HIDE INSTRUCTIONS} near the top of the \LaTeX{} source.
+
+\textbf{Code instructions.} Submit your code as a zip file (up to 1MB). \textbf{Do} include all project code written or adapted by you. \textbf{Don't} include the whole source code for off-the-shelf packages that you used without adapting (e.g. CoreNLP or PyTorch). \textbf{Don't} include model checkpoints or data.
+Your code will not be graded---we collect it so that we can investigate honor code issues if necessary.
+
+\textbf{Key information.} Put your title, keywords, team members, mentor, and other optional information in the \texttt{\textbackslash projecttitle} and \texttt{\textbackslash author} commands before \texttt{\textbackslash begin\{document\}}. Keywords may describe the main task, training approach, or domain (e.g., \textit{news summarization, finetuning, faithfulness}). 
+
+\textbf{Posting reports online.} All final reports will be posted on the COMS4705 website. 
+If you do not want your report to be published online, please let us know in a private Ed post, and we won't upload it.
+
+\textbf{Grading and feedback.} Your project report will be graded holistically, taking into account many criteria: originality, performance of your methods, complexity of the techniques you used, thoroughness of your evaluation, amount of work put into the project, analysis quality, writeup quality, demonstrating strong understanding, etc. 
+Your mentor's feedback on your milestone report provides guidance on the expected level of originality, the rigor of your experiments and evaluation, and the quality of your writing. 
+Your final submission should show that you made an effort to incorporate all feedback you received on your proposal and milestone report from your mentor.
+Your report will be graded by two staff members, whose scores will be combined into your final score. 
+You will also receive some brief feedback on your report. Your COMS4705 staff mentor will be one of the graders.
+
+\textbf{Technical writing.} Your final report will be written in the same style as a research paper. Technical writing is an important skill in this class, in research, and beyond. 
+It also should be written in a way that a fellow COMS4705 student can understand by assuming knowledge already taught in class. Note that this means technical terminology you've picked up while learning topics specific to your project should be concisely defined, but you don't need to explain material covered in class (e.g. what BLEU is).
+
+Here are some resources which might help you improve your technical writing:
+\begin{itemize}
+  \item Sample reports \href{https://drive.google.com/open?id=18Lt8cBaCE9g7HpqhjPINL26Y78Ek3i2U}{[1]}, 
+\href{https://drive.google.com/open?id=1sfkHtKyvrdtA5OnKDx_wgvCNHMdeBy5G}{[2]} from the Stanford CS224N course. 
+  \item \textit{Tips for Writing Technical Papers}, Jennifer Widom.\\
+  {\small\url{https://cs.stanford.edu/people/widom/paper-writing.html}}
+  \item \textit{Write the Paper First}, Jason Eisner.\\
+  {\small\url{https://www.cs.jhu.edu/~jason/advice/write-the-paper-first.html}}
+  \item \textit{Writing in the Sciences}, Coursera course.\\
+  {\small\url{https://online.stanford.edu/courses/som-y0010-writing-sciences}}
+\end{itemize}
+
+
+\medskip
+Your report must contain the following sections:
+\end{instructions}
+
+
+\section{Introduction}
+% Why is it interesting? 
+Reinforcement learning (RL) has emerged as the standard for improving reasoning in large language models (LLMs), leading to significant advancements in solving complex logical tasks, particularly in mathematics and programming. In this setting, a model generates a response to a prompt (e.g., Find all real $x$ such that $x^2 - 5x + 6 = 0$), receives a scalar reward for that response, and is updated to make high-reward responses more likely. Early work obtained this reward from a model trained on human preference  and optimized the policy with Proximal Policy Optimization (PPO; \citealp{schulman2017ppo, ouyang2022instructgpt}). Later methods simplified this pipeline by removing the learned value function, estimating advantages by comparing several sampled responses to the same prompt (GRPO; \citealp{shao2024deepseekmath}), and further work replaced the learned reward model with a direct check of the final answer (RLVR; \citealp{lambert2024tulu3}). Inspired by previous work on implicit instruction tuning \citep{hewitt2024instruction}, we ask how much of the model's improvement in reasoning after post-training requires training on question–answer pairs or reward at all, and how much is already latent in the base model and can be drawn out by simpler means.
+Given enough samples, the base model already solves most problems (Figure~\ref{fig:passk}): 1B Base is
+correct on 17.4\% of 500 GSM8K test problems with greedy decoding, but at least one of 64 samples is correct on 85.2\%. The milestone also
+found that RL changes few of the model's choices: going from the DPO model to Instruct, the top token
+changes at only 4.4\% of positions, and at 79.7\% of those Instruct picks DPO's second choice. RL thus
+largely selects among answers the model can already produce. Our milestone recovered part of the RL gain
+by further training the SFT model on its own sampled solutions: LoRA fine-tuning on its correct solutions
+(rejection-sampling fine-tuning), with the weight change from its wrong solutions subtracted. Here we ask the stricter question of how much a single greedy pass from
+Base can recover, without any training.
+
+We study this question with OLMo 2 \citep{olmo2} at 1B and 7B parameters on GSM8K, SVAMP and ARC-Challenge. OLMo 2 releases a separate checkpoint after every post-training stage (Base, SFT, DPO and Instruct) with the same tokenizer and chat format, so we can compare our methods against the supervised fine-tuned (SFT) and fully post-trained (Instruct) models of the same family and attribute any gain over Base to our adapter rather than to a different model. Like \citet{hewitt2024instruction}, we deliberately use deficient forms of adaptation: hand-written rules with no training, and fine-tuning on answers without their questions. If even these recover part of the gain, that part did not need post-training. Our contributions are:
+\begin{itemize}
+  \item \textbf{A rule adapter for reasoning.} Following \citet{hewitt2024instruction}, we write a small rule-based adapter that changes next-token scores at decoding time with three hand-written rules: answer-tied stopping, a few fixed token shifts, and a diversity penalty (Figure~\ref{fig:method}). A single frozen set of these rules raises GSM8K accuracy from 17.4\% to 29.5\% at 1B and from 66.9\% to 72.0\% at 7B, without any training. At 7B this closes a third of the gap to the fully post-trained Instruct model (82.9\%) and more than half of the gap to SFT (75.5\%). A learned steering baseline, COMPASS \citep{dutta2026compass}, gains on the math datasets (up to 4.6 points at 7B) but never matches the rules, and it does not help on ARC.
+  \item \textbf{Response tuning for reasoning.} We fine-tune the 1B base model on answers alone, with the question removed. It reaches 36.5\% on GSM8K, matching standard fine-tuning on question--answer pairs (35.9\%).
+  \item \textbf{An analysis of where the base model fails.} The gains come from correcting behaviour, not adding skill: the base model often answers before reasoning, cuts its reasoning short, repeats itself, or never states an answer, and the rules remove these failures. Where behaviour is not the bottleneck, the methods do little: accuracy among answered ARC questions is unchanged, and the rules do not help the already-tuned Instruct model. The rules are also specific to the model they were written for: a length rule tuned at 1B lowers 7B accuracy to 54.0\%, because it cuts off reasoning that the larger model needs.
+\end{itemize}
+Overall, the gain from post-training splits into two parts. \emph{Behaviour}, which SFT mostly provides, can be recovered without training. \emph{Selection}, choosing the right quantity among candidates the base model already ranks highly, is what RL adds; it cannot be recovered by fixed rules and needs training or many samples.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_method.pdf}
+  \caption{Rule adapter on OLMo 2 1B Base (GSM8K test problem). At each step we decode greedily from
+  $\log p_{\text{Base}} + r$, where $r$ is a fixed set of hand-written rules and the weights are frozen.
+  Each panel shows a step where a rule changes the greedy choice (grey: Base next-token probability;
+  blue: after the rules). Base answers at once and is wrong; with the rules it writes out the
+  reasoning and stops right after stating the answer.}
+  \label{fig:method}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.6\textwidth]{fig_passk.pdf}
+  \caption{GSM8K accuracy of OLMo 2 1B Base and Instruct as the number of samples per problem grows
+  (500 test problems, temperature 0.7, same prompt as all other results). Dashed: at least one sample is
+  correct. Solid: majority vote. Dotted horizontal lines: greedy decoding.}
+  \label{fig:passk}
+\end{figure}
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Post-training for reasoning.}
+Reasoning models are usually built in stages: supervised fine-tuning on worked solutions, preference
+tuning, and RL \citep{ouyang2022instructgpt, lambert2024tulu3}. Each stage costs data and compute, yet it
+is rarely clear how much of the final gain each one contributes, or whether the base model could already
+do the task. Releases with a checkpoint after every stage, such as OLMo 2 \citep{olmo2}, make this
+measurable; we use them to ask how much of the gain is reachable from the base model without training.
+
+\paragraph{Does post-training add ability or behaviour?}
+Several lines of work suggest that post-training mostly changes how a model uses what it already knows.
+For alignment, a thousand curated examples \citep{zhou2023lima}, or in-context examples alone
+\citep{lin2024unlocking}, recover much of the effect, which mainly changes the style of outputs. For
+reasoning, RL mostly raises the probability of answers the base model can already sample
+\citep{yue2025does, karan2025reasoning, gandhi2025cognitive}, and changing the decoding can expose
+chain-of-thought paths without any prompt \citep{wang2024cot}. These results rely on drawing many samples
+or searching over them.
+\citet{hewitt2024instruction} show the effect at a cost of one pass for instruction following: a base model
+with a three-rule decoding adapter, or tuned on responses alone, follows instructions without instruction
+tuning. They study open-ended instruction following at 7B and above. Whether the same holds for
+reasoning, where an output must be correct and not only well formed, and at 1B, where base models are
+weakest, is open. This is our question, and we measure separately which gains are behaviour and which are
+skill.
+
+\paragraph{Inference-time interventions.}
+A frozen model can also be changed at decoding time, for example by adding directions to its hidden
+states \citep{turner2023activation, li2023iti, rimsky2024caa} or by contrasting its scores with those of
+a weaker model \citep{li2023contrastive}. In our milestone we tested several such methods at 1B (contrastive
+decoding, layer-contrast decoding, classifier-free guidance and forced continuation); all of them
+lowered the GSM8K accuracy of 1B Base. COMPASS \citep{dutta2026compass} steers activations
+for reasoning and is the closest method to ours: it keeps the weights frozen and changes a single greedy
+pass, but its directions are fit on 1,600 of the model's own responses. We use it as our learned baseline
+(Table~\ref{tab:main}). Hand-written rules need no data, which makes them a useful probe: if a few fixed
+changes to token scores recover a gain, that gain was behaviour the base model could already produce.
+
+\section{Approach}
+\label{sec:approach}
+
+\paragraph{Rule adapter.}
+Let $x$ be the prompt and $y_{<t}$ the response so far. Following \citet{hewitt2024instruction}, we keep
+Base frozen and decode greedily from
+\begin{equation}
+  s(w) = \log p_{\text{Base}}(w \mid x, y_{<t}) + r(w, y_{<t}),
+  \label{eq:rules}
+\end{equation}
+where $r$ is a fixed score added to each candidate token $w$. Each rule in $r$ targets a failure we saw
+in Base outputs on dev problems (Table~\ref{tab:behaviour}):
+\begin{itemize}
+  \item \textbf{Token shifts.} Base often states an answer before reasoning, writes chat-format tags such
+  as \texttt{<|user|>}, and copies the placeholder ``N'' from the instruction. We add $-2$ to
+  \textit{answer}, $-4$ to \texttt{<}, \texttt{|} and \textit{N}, and $+1$ to tokens that start a step
+  (newline, \textit{Step}, \textit{First}, \textit{So}). \citeauthor{hewitt2024instruction} use the same
+  form ($-4$ on unwanted tokens, $+1$ on structure).
+  \item \textbf{Answer-tied stopping.} Base either stops before giving an answer or never stops. We add
+  $-10$ to the end-of-sequence token until the response contains ``answer is'', and $+5$ at the end of
+  that sentence. \citeauthor{hewitt2024instruction} instead raise the end-of-sequence score with length;
+  we replaced this because a length tuned at 1B cuts off 7B reasoning (Section~\ref{sec:analysis}).
+  \item \textbf{Diversity penalty.} To break loops, we subtract 1.5 from every token already in the
+  response, as \citeauthor{hewitt2024instruction} do.
+\end{itemize}
+We designed the rules on 1B GSM8K dev, first each rule alone and then in combination. We then scored
+four candidate rule sets on the dev sets of all three datasets at both sizes and froze the one with the
+highest mean accuracy, \textbf{G}. One candidate, answer-tied stopping, was added after we saw the length
+rule fail on 7B GSM8K dev. G is used unchanged for every model and test set.
+
+\paragraph{Response tuning.}
+Instruction tuning fine-tunes on question--answer pairs. \citet{hewitt2024instruction} show that
+\emph{response tuning}, training on the same answers with the question removed, also teaches a base
+model to follow instructions. We apply both to reasoning: the training targets are worked GSM8K solutions,
+given either after their question or after an empty user turn. Response tuning can only teach what a
+good solution looks like, not how to map a question to it.
+
+\paragraph{Baselines.}
+\emph{COMPASS} \citep{dutta2026compass} is a learned version of the same idea. It collects the model's
+own correct and incorrect responses, takes the difference of their mean activations at each attention
+head, and at test time adds this direction at the heads that most raise the opening tokens of correct
+responses. Like the rules,
+it keeps the weights frozen and costs one greedy pass. \emph{Majority vote} \citep{wang2023selfconsistency}
+spends more compute instead: it samples $k$ responses and returns the most common answer. We compare
+against it in Table~\ref{tab:cost}.
+
+\paragraph{What is ours.}
+We implemented the rule adapter, the training and evaluation code, and COMPASS from its paper, using
+Hugging Face Transformers and vLLM for sampling. The rules for reasoning, answer-tied stopping, the
+behaviour and skill measures, and the token-level analysis of where Base fails are new.
+
+\section{Experiments}
+
+\paragraph{Data.}
+We use three reasoning datasets. GSM8K \citep{cobbe2021gsm8k} contains grade-school math word problems
+whose answer is a number; we test on its 1,319 test problems. SVAMP \citep{patel2021svamp} contains
+simpler word problems with small changes designed to break shallow heuristics; we test on 300 problems.
+ARC-Challenge \citep{clark2018arc} contains multiple-choice science questions; we test on its 1,172 test
+questions. All tuning uses separate dev sets: 200 GSM8K training problems, 300 SVAMP training problems,
+and the 299 ARC-Challenge dev questions. The model sees the question in the OLMo 2 chat template
+followed by an answer-format instruction, e.g.\ \textit{``Solve the problem step by step. End your
+response with `The answer is N.' where N is the final number.''} The expected output is a short worked
+solution that ends with this sentence (Figure~\ref{fig:method}).
+
+\paragraph{Evaluation.}
+We report accuracy of the final answer. For GSM8K and SVAMP we take the first number after
+``answer is'' (or after ``\#\#\#\#'' or ``Answer:''), and otherwise the last number in the output; for ARC
+we take the letter after ``answer is''. An output with no answer counts as wrong. To separate behaviour
+from skill, we also measure properties of the output that can be checked without the gold answer
+(Section~\ref{sec:analysis}).
+
+\paragraph{Experimental details.}
+All outputs use greedy decoding with at most 400 new tokens. \emph{Response and instruction tuning.}
+We train on 1,000 GSM8K training solutions. At 1B we train all parameters with their settings (AdamW, learning rate $3\times10^{-6}$,
+batch 64, cosine schedule with 10\% warmup) and choose the number of epochs from $\{5,7,10,15,20\}$ on
+dev. At 7B we use low-rank adapters (LoRA; \citealp{hu2022lora}; rank 32, learning rate $10^{-4}$, 5 or 10 epochs). \emph{COMPASS.} Following
+\citet{dutta2026compass}, we fit directions on 800 correct and 800 incorrect Base responses to GSM8K
+training problems, steer 8 heads, and choose the layer band and strength on 300 further training problems.
+\emph{References.} The OLMo 2 SFT and Instruct (SFT, then preference tuning with DPO
+\citep{rafailov2023dpo}, then RLVR) models
+\citep{olmo2, lambert2024tulu3} use the same prompt.
+
+\paragraph{Results.}
+Table~\ref{tab:main} shows the main results, and Figure~\ref{fig:recovered} shows them as the share of the
+Base-to-Instruct gap that each method closes.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{OLMo 2 1B} & \multicolumn{3}{c}{OLMo 2 7B} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Method & GSM8K & SVAMP & ARC & GSM8K & SVAMP & ARC \\
+\midrule
+\multicolumn{7}{l}{\textit{No training}} \\
+Base                         & 17.4 & 27.0 & 17.7 & 66.9 & 62.7 & 70.6 \\
+COMPASS                      & 20.6 & 27.0 & 14.8 & 71.0 & 67.3 & 70.4 \\
+Base + rules (G)             & \textbf{29.5} & \textbf{31.7} & \textbf{18.1} & \textbf{72.0} & \textbf{69.3} & \textbf{72.0} \\
+\midrule
+\multicolumn{7}{l}{\textit{Training on 1,000 GSM8K solutions}} \\
+Response tuning              & 36.5 & 41.0 & 13.6 & 65.9 & 59.0 & 66.1 \\
+Instruction tuning           & 35.9 & 36.7 & 20.6 & 65.7 & 63.0 & 72.3 \\
+\midrule
+\multicolumn{7}{l}{\textit{Full post-training (reference)}} \\
+SFT                          & 59.4 & 61.7 & 32.9 & 75.5 & 81.0 & 78.4 \\
+Instruct                     & 67.9 & 68.3 & 37.8 & 82.9 & 84.3 & 79.0 \\
+Instruct + rules (G)         & 67.9 & 69.0 & 36.4 & 82.4 & 82.7 & 77.4 \\
+\bottomrule
+\end{tabular}
+\caption{Test accuracy (\%). Rules G are chosen once on dev and frozen. At 7B, response and instruction
+tuning use LoRA. Bold marks the best result without training.}
+\label{tab:main}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}
+  \begin{axis}[
+    ybar, bar width=9pt, area legend, width=\textwidth, height=4.2cm,
+    ymin=-22, ymax=38, ytick={-10,0,10,20,30},
+    ylabel={\% of gap to Instruct closed}, ylabel style={font=\small},
+    symbolic x coords={1B GSM8K,1B SVAMP,1B ARC,7B GSM8K,7B SVAMP,7B ARC},
+    xtick=data, xticklabel style={font=\small}, yticklabel style={font=\small},
+    enlarge x limits=0.09, axis x line*=bottom, axis y line*=left,
+    extra y ticks={0}, extra y tick style={grid=major, grid style={black, thin}},
+    ymajorgrids, grid style={gray!25},
+    legend style={at={(0.5,1.03)}, anchor=south, legend columns=2, draw=none, font=\small,
+      /tikz/every even column/.append style={column sep=8pt}},
+    nodes near coords, every node near coord/.append style={font=\tiny},
+  ]
+  \addplot[fill=gray!45, draw=none] coordinates
+    {(1B GSM8K,6) (1B SVAMP,0) (1B ARC,-14) (7B GSM8K,26) (7B SVAMP,21) (7B ARC,-2)};
+  \addplot[fill=blue!60!black, draw=none] coordinates
+    {(1B GSM8K,24) (1B SVAMP,11) (1B ARC,2) (7B GSM8K,32) (7B SVAMP,31) (7B ARC,17)};
+  \legend{COMPASS, Base + rules (G)}
+  \end{axis}
+  \end{tikzpicture}
+  \caption{How much of the gap between Base and Instruct each method closes, computed from
+  Table~\ref{tab:main} as (method $-$ Base) / (Instruct $-$ Base). 0 is Base and 100 is
+  Instruct. The rules recover more than COMPASS in every column, and more at 7B than at 1B.}
+  \label{fig:recovered}
+\end{figure}
+
+A single frozen rule set improves every Base model on every dataset. At 7B, it raises GSM8K accuracy
+from 66.9\% to 72.0\% without any training, closing 32\% of the gap to Instruct (82.9\%) and 59\% of the
+gap to SFT (75.5\%). At 1B, rules add 12.1 points on GSM8K (24\% of the gap to Instruct), still below tuning on 1,000 solutions (35.9--36.5\%) and far from SFT
+(59.4\%). The COMPASS baseline gains 3.2 points on GSM8K at 1B and 4.1--4.6 points on the math datasets at 7B,
+less than the rules in every case, and nothing on ARC. As
+\citet{hewitt2024instruction} found for instruction following, response tuning works as well as
+instruction tuning at 1B, even though the model never sees a question during training. At 7B, neither kind
+of tuning beats the Base model, whereas the rules do. On ARC, the methods built for numeric answers
+(COMPASS and response tuning, both fit on GSM8K) lower accuracy at 1B. Rules do not help the Instruct model
+(changes of $-1.6$ to $+0.7$ points), which already behaves as they would enforce. Since Base + rules stays below SFT in every column, none of
+the gain from the RL stage (SFT to Instruct: 8.5 points on GSM8K at 1B, 7.4 at 7B) is recovered. We had
+expected the rules to help most where the model is weakest. Instead they recover a larger share of the
+post-training gain at 7B than at 1B. The analysis
+below explains why.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+Method & Cost & 1B Base & 1B Instruct \\
+\midrule
+Greedy                          & 1$\times$  & 17.4 & 68.0 \\
+Greedy + rules (G)              & 1$\times$  & 29.8 & 68.8 \\
+Majority vote, 64 samples       & 64$\times$ & 38.0 & 77.2 \\
+\bottomrule
+\end{tabular}
+\caption{Rules versus more inference compute: GSM8K accuracy (\%) on the same 500 test problems as
+Figure~\ref{fig:passk}. Cost is the number of full solutions generated per problem; samples use
+temperature 0.7.}
+\label{tab:cost}
+\end{table}
+
+\paragraph{Rules versus more compute.}
+Table~\ref{tab:cost} compares the rules with majority voting \citep{wang2023selfconsistency}. On 1B
+Base, voting over 64 samples gains 20.6 points over greedy decoding at 64 times the cost, while the rules
+gain 12.4 points in a single pass. Even with 64 samples, Base stays 30 points below Instruct decoding
+greedily, although at least one sample is correct on 85.2\% of problems (Figure~\ref{fig:passk}). On
+Instruct the pattern reverses: voting adds 9.2 points while the rules add only 0.8, because Instruct
+already behaves as the rules would make it.
+
+\section{Analysis}
+\label{sec:analysis}
+
+\paragraph{Rules fix behaviour, not skill.}
+Table~\ref{tab:behaviour} splits GSM8K performance into behaviour, measured without the gold answer,
+and skill, measured as accuracy on outputs that actually reason. At 1B, Base states an answer before any
+reasoning on 37.8\% of problems; the rules cut this to 6.8\%. They also reduce outputs that never stop
+(14.4\% to 2.7\%) and outputs that leak chat-format tags (9.2\% to 4.3\%). Yet when the model does
+reason, accuracy rises only from 25.0\% to 31.4\%, against 59.4\% for SFT. Most of the 1B gain therefore
+comes from making the model reason at all, and the remaining gap to SFT is skill. At 7B, Base already
+reasons on almost every problem (3.3\% answer-first), so the rules mainly fix stopping and tag leaks,
+and 7B Base + rules is only 3.4 points behind SFT when both reason.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{llccccc}
+\toprule
+ & & & \multicolumn{3}{c}{Behaviour (\% of outputs)} & Skill \\
+\cmidrule(lr){4-6}
+Size & Model & Acc. & Answer-first & No stop & Tag leak & Acc.\ if reasoning \\
+\midrule
+1B & Base         & 17.4 & 37.8 & 14.4 & 9.2  & 25.0 \\
+1B & Base + rules & 29.5 & 6.8  & 2.7  & 4.3  & 31.4 \\
+1B & SFT          & 59.4 & 0.0  & 1.4  & 0.0  & 59.4 \\
+\midrule
+7B & Base         & 66.9 & 3.3  & 9.7  & 10.8 & 68.5 \\
+7B & Base + rules & 72.0 & 0.2  & 2.8  & 0.2  & 72.1 \\
+7B & SFT          & 75.5 & 0.0  & 4.2  & 0.0  & 75.5 \\
+\bottomrule
+\end{tabular}
+\caption{GSM8K test. \emph{Answer-first}: the output begins with ``The answer''. \emph{No stop}: the output
+reaches the 400-token limit. \emph{Tag leak}: the output writes chat-format tags. \emph{Acc.\ if
+reasoning}: accuracy on outputs of at least 15 tokens.}
+\label{tab:behaviour}
+\end{table}
+
+\paragraph{Ablation: which rules matter.}
+Table~\ref{tab:ablation} removes one rule at a time from G. At 1B the token shifts carry the gain:
+without them, accuracy falls back almost to Base. The other two rules matter little at 1B, and at 7B no
+single rule carries the gain. Stopping matters in a different way. Our first rule set stopped after a
+fixed length tuned at 1B; at 7B this cut off reasoning the larger model needs and lowered accuracy to
+54.0\%, far below Base. Tying stopping to the answer sentence fixed this at both sizes.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lcc}
+\toprule
+Rules & 1B & 7B \\
+\midrule
+None (Base)                               & 17.4 & 66.9 \\
+All (G)                                   & 29.5 & 72.0 \\
+\midrule
+G without token shifts                    & 18.5 & 70.6 \\
+G without answer-tied stopping            & 29.6 & 71.7 \\
+G without diversity penalty               & 28.2 & 71.7 \\
+G with length-based stopping instead      & 27.5 & 54.0 \\
+\bottomrule
+\end{tabular}
+\caption{Rule ablation, GSM8K test accuracy (\%). Length-based stopping is our first rule set, which
+ends generation after a length tuned on 1B dev.}
+\label{tab:ablation}
+\end{table}
+
+\paragraph{Where 1B Base still fails.}
+To see what the rules cannot fix, we fed SFT's correct dev solutions through 1B Base, token by token, on
+the 81 dev problems that SFT solves and Base + rules does not, and recorded where Base's top choice first
+differs from SFT's. The first differences are mostly stylistic openings, which rules can change. The later
+ones are mostly numbers. Among 111 number tokens where Base disagrees with SFT, the correct number is
+Base's second choice 58\% of the time and in its top five 78\% of the time. For operands, the correct
+number already appears in the context 92\% of the time. These are near-misses in choosing which quantity
+to use; Figure~\ref{fig:failure} shows a typical case. They are also the kind of change RL makes: as noted
+in the introduction, RL mostly promotes the model's second choice. A fixed rule cannot do this, because
+it would have to know which number is right: a rule that boosts numbers already in the context lowered
+dev accuracy (32.5\% to 29.5\%).
+
+\begin{figure}[t]
+\centering
+\small
+\fbox{\parbox{0.96\textwidth}{%
+\textbf{Problem.} Two years ago, Jared was twice as old as Tom. If Tom will be 30 in five years, how old
+is Jared now? \hfill \emph{Gold: 48}\\[4pt]
+\textbf{1B Base + rules} (wrong). \ldots Tom is currently 30 - 5 = 25 years old. So, Jared is twice as
+old as Tom, which means Jared is 2 * 25 = 50 years old. The answer is: \textbf{50}\\[4pt]
+\textbf{1B SFT} (correct). \ldots his current age is 30 - 5 = 25 years. Two years ago, Tom's age was
+25 - 2 = 23 years. At that time, Jared was twice as old as Tom, so Jared's age two years ago was
+2 * 23 = 46 years. \ldots The answer is \textbf{48}.\\[4pt]
+\textbf{1B Base, fed SFT's solution,} at ``\ldots so Jared's age two years ago was \_\_'': it prefers
+\emph{23}, Tom's age ($p = 0.66$), over SFT's \emph{2}, the start of 2 * 23 ($p = 0.32$).}}
+\caption{A 1B failure the rules cannot fix (GSM8K dev). With the rules, Base reasons, states an answer
+and stops, but uses Tom's current age where his age two years ago is needed. Fed SFT's correct solution,
+Base still ranks the wrong quantity first and the right one second.}
+\label{fig:failure}
+\end{figure}
+
+\section{Conclusion}
+We asked how much of the gain from post-training, which ends in RL, a base model can recover without
+training. On OLMo 2, a single frozen set of three hand-written decoding rules recovers a quarter (1B) to a
+third (7B) of the GSM8K gap between Base and Instruct in one greedy pass, more than a learned steering
+baseline, and response tuning on 1,000 answers matches instruction tuning at 1B. The recovered part is
+behaviour: reasoning before answering, stating an answer and stopping, which SFT mostly provides. The rest
+is selection. Base usually has a correct answer among its samples and ranks the right quantity second at
+most of its errors, but neither rules nor majority voting choose it reliably. This is the change RL makes,
+and it requires training. In our milestone, training SFT on its own correct and incorrect solutions closed
+about 60\% of the SFT-to-Instruct gap on GSM8K (58.2\% to 64.1\%; Instruct 68.1\%), so a small amount of
+targeted training can supply it.
+
+Our study has clear limits. We use one model family and three datasets, at two sizes. The rules are
+hand-written and model-specific: a stopping rule tuned at 1B hurts 7B badly. At 7B, response and
+instruction tuning use LoRA, and the token-level analysis covers 1B dev problems only. A natural next step
+is to add the missing selection cheaply, for example by training only at the positions where Base ranks the
+correct token second.
+
+\newpage 
+
+\paragraph{Team contributions}
+This paragraph should precede references and does \textbf{not} counts towards the page limit. Here, write a brief summary of what each team member did for the project (about 1 or 2 sentences per person).  We will read these descriptions. For almost all teams, it will have no effect (i.e. team members all receive same grade), but for teams with considerably unequal contribution, we may investigate and/or give different grades to team members.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

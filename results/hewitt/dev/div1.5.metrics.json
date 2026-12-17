@@ -1,0 +1,15 @@
+{
+  "acc_lenient": 0.195,
+  "acc_strict": 0.165,
+  "eos_rate": 0.99,
+  "mean_tok": 73.835,
+  "short_rate": 0.415,
+  "leak_rate": 0.16,
+  "cfg": {
+    "div": 1.5
+  },
+  "split": "dev",
+  "model": "olmo2-1b-base",
+  "n": 200,
+  "seconds": 94
+}

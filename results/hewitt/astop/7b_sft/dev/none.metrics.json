@@ -1,0 +1,18 @@
+{
+  "acc_lenient": 0.81,
+  "acc_strict": 0.685,
+  "eos_rate": 0.96,
+  "mean_tok": 176.67,
+  "short_rate": 0.0,
+  "leak_rate": 0.0,
+  "cfg": {},
+  "split": "dev",
+  "model": "olmo2-7b-sft",
+  "adapter": null,
+  "n": 200,
+  "format": "chat",
+  "prefix": "",
+  "task": "gsm8k",
+  "instruction": "default",
+  "seconds": 219
+}

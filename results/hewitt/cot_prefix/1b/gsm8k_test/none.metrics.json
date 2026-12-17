@@ -1,0 +1,18 @@
+{
+  "acc_lenient": 0.37680060652009095,
+  "acc_strict": 0.02122820318423048,
+  "eos_rate": 0.0667172100075815,
+  "mean_tok": 377.7543593631539,
+  "short_rate": 0.0,
+  "leak_rate": 0.0,
+  "cfg": {},
+  "split": "test",
+  "model": "olmo2-1b-base",
+  "adapter": null,
+  "n": 1319,
+  "format": "plain",
+  "prefix": " Let's think step by step.",
+  "task": "gsm8k",
+  "instruction": "default",
+  "seconds": 447
+}

@@ -1,0 +1,18 @@
+{
+  "acc_lenient": 0.6066666666666667,
+  "acc_strict": 0.5566666666666666,
+  "eos_rate": 0.9933333333333333,
+  "mean_tok": 110.39666666666666,
+  "short_rate": 0.0,
+  "leak_rate": 0.0,
+  "cfg": {},
+  "split": "svamp",
+  "model": "olmo2-1b-dpo",
+  "adapter": null,
+  "n": 300,
+  "format": "chat",
+  "prefix": "",
+  "task": "gsm8k",
+  "instruction": "default",
+  "seconds": 68
+}

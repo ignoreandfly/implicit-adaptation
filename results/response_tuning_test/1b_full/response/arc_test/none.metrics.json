@@ -1,0 +1,18 @@
+{
+  "acc_lenient": 0.1356655290102389,
+  "acc_strict": 0.1356655290102389,
+  "eos_rate": 0.9257679180887372,
+  "mean_tok": 56.95904436860068,
+  "short_rate": 0.40102389078498296,
+  "leak_rate": 0.0,
+  "cfg": {},
+  "split": "test",
+  "model": "/home/sb5435/ia_ckpt/rt/response_e7",
+  "adapter": null,
+  "n": 1172,
+  "format": "chat",
+  "prefix": "",
+  "task": "arc",
+  "instruction": "default",
+  "seconds": 592
+}

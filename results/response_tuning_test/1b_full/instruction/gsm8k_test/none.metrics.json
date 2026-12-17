@@ -1,0 +1,18 @@
+{
+  "acc_lenient": 0.35860500379075055,
+  "acc_strict": 0.35860500379075055,
+  "eos_rate": 0.9583017437452616,
+  "mean_tok": 99.69598180439728,
+  "short_rate": 0.0,
+  "leak_rate": 0.0,
+  "cfg": {},
+  "split": "test",
+  "model": "/home/sb5435/ia_ckpt/rt/instruction_e5",
+  "adapter": null,
+  "n": 1319,
+  "format": "chat",
+  "prefix": "",
+  "task": "gsm8k",
+  "instruction": "default",
+  "seconds": 354
+}

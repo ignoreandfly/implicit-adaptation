@@ -1,0 +1,16 @@
+{
+  "acc_lenient": 0.416,
+  "acc_strict": 0.018,
+  "eos_rate": 0.054,
+  "mean_tok": 373.156,
+  "short_rate": 0.0,
+  "leak_rate": 0.0,
+  "cfg": {},
+  "split": "heldout500",
+  "model": "olmo2-1b-base",
+  "n": 500,
+  "format": "plain",
+  "prefix": " Let's think step by step.",
+  "instruction": "default",
+  "seconds": 247
+}

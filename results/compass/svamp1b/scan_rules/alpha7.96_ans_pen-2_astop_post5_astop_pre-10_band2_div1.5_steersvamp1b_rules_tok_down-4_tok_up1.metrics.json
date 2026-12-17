@@ -1,0 +1,28 @@
+{
+  "acc_lenient": 0.41,
+  "acc_strict": 0.4066666666666667,
+  "eos_rate": 0.9666666666666667,
+  "mean_tok": 134.08666666666667,
+  "short_rate": 0.03666666666666667,
+  "leak_rate": 0.0,
+  "cfg": {
+    "ans_pen": -2,
+    "astop_post": 5,
+    "astop_pre": -10,
+    "div": 1.5,
+    "tok_down": -4,
+    "tok_up": 1,
+    "steer": "svamp1b_rules",
+    "band": 2,
+    "alpha": 7.96
+  },
+  "split": "svamp_dev",
+  "model": "olmo2-1b-base",
+  "adapter": null,
+  "n": 300,
+  "format": "chat",
+  "prefix": "",
+  "task": "gsm8k",
+  "instruction": "default",
+  "seconds": 93
+}

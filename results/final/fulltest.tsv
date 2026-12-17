@@ -1,0 +1,6 @@
+sft	softw_g2	FAIL
+sft	rft_s1	FAIL
+sft	rft_s2	0.6277482941622441
+sft	con_s2_l1	0.623199393479909
+sft	rftcon_s2_l1	0.6391205458680819
+sft	rftrand_s2_l0.25	0.623199393479909

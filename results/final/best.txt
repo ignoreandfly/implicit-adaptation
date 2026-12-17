@@ -1,0 +1,1 @@
+sft softw_g2 /home/sb5435/ia_ckpt/final/sft/softw_g2/adapter_step100 0.704

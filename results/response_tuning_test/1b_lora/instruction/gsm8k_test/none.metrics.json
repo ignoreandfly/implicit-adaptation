@@ -1,0 +1,18 @@
+{
+  "acc_lenient": 0.3434420015163002,
+  "acc_strict": 0.3411675511751327,
+  "eos_rate": 0.9332827899924185,
+  "mean_tok": 99.84003032600455,
+  "short_rate": 0.0,
+  "leak_rate": 0.0,
+  "cfg": {},
+  "split": "test",
+  "model": "olmo2-1b-base",
+  "adapter": "/home/sb5435/ia_ckpt/rt_lora/1b_instruction_e7",
+  "n": 1319,
+  "format": "chat",
+  "prefix": "",
+  "task": "gsm8k",
+  "instruction": "default",
+  "seconds": 381
+}

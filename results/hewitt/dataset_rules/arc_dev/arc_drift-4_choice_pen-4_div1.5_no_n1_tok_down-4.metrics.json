@@ -1,0 +1,24 @@
+{
+  "acc_lenient": 0.19732441471571907,
+  "acc_strict": 0.19732441471571907,
+  "eos_rate": 0.9464882943143813,
+  "mean_tok": 57.1505016722408,
+  "short_rate": 0.45819397993311034,
+  "leak_rate": 0.0033444816053511705,
+  "cfg": {
+    "tok_down": -4,
+    "no_n": 1,
+    "arc_drift": -4,
+    "choice_pen": -4,
+    "div": 1.5
+  },
+  "split": "dev",
+  "model": "olmo2-1b-base",
+  "adapter": null,
+  "n": 299,
+  "format": "chat",
+  "prefix": "",
+  "task": "arc",
+  "instruction": "default",
+  "seconds": 146
+}

@@ -1,0 +1,17 @@
+{
+  "acc_lenient": 0.638,
+  "acc_strict": 0.012,
+  "eos_rate": 0.93,
+  "mean_tok": 187.036,
+  "short_rate": 0.0,
+  "leak_rate": 0.0,
+  "cfg": {},
+  "split": "heldout500",
+  "model": "olmo2-1b-sft",
+  "n": 500,
+  "format": "chat",
+  "prefix": "",
+  "task": "gsm8k",
+  "instruction": "bare",
+  "seconds": 164
+}

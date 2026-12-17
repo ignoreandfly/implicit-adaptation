@@ -1,0 +1,168 @@
+sample train (300 problems, chunks of 50):   0%|          | 0/6 [00:00<?, ?it/s]8/50
+16/50
+24/50
+32/50
+40/50
+48/50
+50/50
+sample train (300 problems, chunks of 50):  17%|█▋        | 1/6 [05:08<25:40, 308.16s/it]8/50
+16/50
+24/50
+32/50
+40/50
+48/50
+50/50
+sample train (300 problems, chunks of 50):  33%|███▎      | 2/6 [09:12<18:03, 270.77s/it]8/50
+16/50
+24/50
+32/50
+40/50
+48/50
+50/50
+sample train (300 problems, chunks of 50):  50%|█████     | 3/6 [13:03<12:37, 252.51s/it]8/50
+16/50
+24/50
+32/50
+40/50
+48/50
+50/50
+sample train (300 problems, chunks of 50):  67%|██████▋   | 4/6 [17:06<08:17, 248.91s/it]8/50
+16/50
+24/50
+32/50
+40/50
+48/50
+50/50
+sample train (300 problems, chunks of 50):  83%|████████▎ | 5/6 [22:50<04:43, 283.12s/it]8/50
+16/50
+24/50
+32/50
+40/50
+48/50
+50/50
+sample train (300 problems, chunks of 50): 100%|██████████| 6/6 [28:42<00:00, 306.45s/it]sample train (300 problems, chunks of 50): 100%|██████████| 6/6 [28:42<00:00, 287.07s/it]
+{
+ "acc_strict": 0.81,
+ "acc_lenient": 0.867,
+ "format_rate": 0.723,
+ "mean_steps": 2.463,
+ "mean_gen_tokens": 135.283,
+ "truncation_rate": 0.007,
+ "acc_majority": 0.867,
+ "acc_single_sample": 0.644,
+ "acc_oracle": 0.98,
+ "mean_tokens_all_paths": 2974.647,
+ "seconds": 1722.4
+}
+sample train (300 problems, chunks of 50):   0%|          | 0/6 [00:00<?, ?it/s]8/50
+16/50
+24/50
+32/50
+40/50
+48/50
+50/50
+sample train (300 problems, chunks of 50):  17%|█▋        | 1/6 [05:47<28:56, 347.28s/it]8/50
+16/50
+24/50
+32/50
+40/50
+48/50
+50/50
+sample train (300 problems, chunks of 50):  33%|███▎      | 2/6 [12:14<24:43, 370.82s/it]8/50
+16/50
+24/50
+32/50
+40/50
+48/50
+50/50
+sample train (300 problems, chunks of 50):  50%|█████     | 3/6 [17:56<17:52, 357.43s/it]8/50
+16/50
+24/50
+32/50
+40/50
+48/50
+50/50
+sample train (300 problems, chunks of 50):  67%|██████▋   | 4/6 [21:02<09:39, 289.93s/it]8/50
+16/50
+24/50
+32/50
+40/50
+48/50
+50/50
+sample train (300 problems, chunks of 50):  83%|████████▎ | 5/6 [26:48<05:10, 310.06s/it]8/50
+16/50
+24/50
+32/50
+40/50
+48/50
+50/50
+sample train (300 problems, chunks of 50): 100%|██████████| 6/6 [32:40<00:00, 324.27s/it]sample train (300 problems, chunks of 50): 100%|██████████| 6/6 [32:40<00:00, 326.69s/it]
+{
+ "acc_strict": 0.81,
+ "acc_lenient": 0.867,
+ "format_rate": 0.723,
+ "mean_steps": 2.463,
+ "mean_gen_tokens": 135.283,
+ "truncation_rate": 0.007,
+ "acc_majority": 0.867,
+ "acc_single_sample": 0.644,
+ "acc_oracle": 0.98,
+ "mean_tokens_all_paths": 2974.647,
+ "seconds": 1960.1
+}
+sample train (300 problems, chunks of 50):   0%|          | 0/6 [00:00<?, ?it/s]8/50
+16/50
+24/50
+32/50
+40/50
+48/50
+50/50
+sample train (300 problems, chunks of 50):  17%|█▋        | 1/6 [04:52<24:21, 292.26s/it]8/50
+16/50
+24/50
+32/50
+40/50
+48/50
+50/50
+sample train (300 problems, chunks of 50):  33%|███▎      | 2/6 [10:08<20:25, 306.30s/it]8/50
+16/50
+24/50
+32/50
+40/50
+48/50
+50/50
+sample train (300 problems, chunks of 50):  50%|█████     | 3/6 [14:18<14:01, 280.59s/it]8/50
+16/50
+24/50
+32/50
+40/50
+48/50
+50/50
+sample train (300 problems, chunks of 50):  67%|██████▋   | 4/6 [18:00<08:34, 257.39s/it]8/50
+16/50
+24/50
+32/50
+40/50
+48/50
+50/50
+sample train (300 problems, chunks of 50):  83%|████████▎ | 5/6 [21:52<04:08, 248.39s/it]8/50
+16/50
+24/50
+32/50
+40/50
+48/50
+50/50
+sample train (300 problems, chunks of 50): 100%|██████████| 6/6 [25:39<00:00, 241.01s/it]sample train (300 problems, chunks of 50): 100%|██████████| 6/6 [25:39<00:00, 256.55s/it]
+{
+ "acc_strict": 0.81,
+ "acc_lenient": 0.867,
+ "format_rate": 0.723,
+ "mean_steps": 2.463,
+ "mean_gen_tokens": 135.283,
+ "truncation_rate": 0.007,
+ "acc_majority": 0.867,
+ "acc_single_sample": 0.644,
+ "acc_oracle": 0.98,
+ "mean_tokens_all_paths": 2974.647,
+ "seconds": 1539.3
+}

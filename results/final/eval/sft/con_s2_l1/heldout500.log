@@ -1,0 +1,66 @@
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.10s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.83it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.59it/s]
+greedy heldout500 (500 problems, chunks of 50):   0%|          | 0/10 [00:00<?, ?it/s]50/50
+50/50
+greedy heldout500 (500 problems, chunks of 50):  20%|██        | 2/10 [00:20<01:21, 10.21s/it]50/50
+greedy heldout500 (500 problems, chunks of 50):  20%|██        | 2/10 [00:34<01:21, 10.21s/it]50/50
+greedy heldout500 (500 problems, chunks of 50):  40%|████      | 4/10 [00:41<01:02, 10.38s/it]greedy heldout500 (500 problems, chunks of 50):  40%|████      | 4/10 [00:54<01:02, 10.38s/it]50/50
+50/50
+greedy heldout500 (500 problems, chunks of 50):  60%|██████    | 6/10 [01:18<00:56, 14.13s/it]greedy heldout500 (500 problems, chunks of 50):  60%|██████    | 6/10 [01:30<00:56, 14.13s/it]50/50
+greedy heldout500 (500 problems, chunks of 50):  70%|███████   | 7/10 [01:42<00:49, 16.58s/it]50/50
+greedy heldout500 (500 problems, chunks of 50):  80%|████████  | 8/10 [02:06<00:37, 18.57s/it]50/50
+greedy heldout500 (500 problems, chunks of 50):  90%|█████████ | 9/10 [02:31<00:20, 20.06s/it]50/50
+greedy heldout500 (500 problems, chunks of 50): 100%|██████████| 10/10 [02:49<00:00, 16.97s/it]
+{
+ "acc_strict": 0.764,
+ "acc_lenient": 0.776,
+ "format_rate": 0.802,
+ "mean_steps": 2.816,
+ "mean_gen_tokens": 139.408,
+ "truncation_rate": 0.01,
+ "acc_chosen": 0.776,
+ "seconds": 169.7
+}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 86.03it/s]
+greedy heldout500 (500 problems, chunks of 50):   0%|          | 0/10 [00:00<?, ?it/s]50/50
+50/50
+greedy heldout500 (500 problems, chunks of 50):  20%|██        | 2/10 [00:20<01:21, 10.22s/it]50/50
+greedy heldout500 (500 problems, chunks of 50):  20%|██        | 2/10 [00:38<01:21, 10.22s/it]50/50
+greedy heldout500 (500 problems, chunks of 50):  40%|████      | 4/10 [00:41<01:02, 10.40s/it]50/50
+greedy heldout500 (500 problems, chunks of 50):  40%|████      | 4/10 [00:58<01:02, 10.40s/it]50/50
+greedy heldout500 (500 problems, chunks of 50):  60%|██████    | 6/10 [01:18<00:56, 14.15s/it]greedy heldout500 (500 problems, chunks of 50):  60%|██████    | 6/10 [01:30<00:56, 14.15s/it]50/50
+greedy heldout500 (500 problems, chunks of 50):  70%|███████   | 7/10 [01:42<00:49, 16.60s/it]50/50
+greedy heldout500 (500 problems, chunks of 50):  80%|████████  | 8/10 [02:07<00:37, 18.58s/it]50/50
+greedy heldout500 (500 problems, chunks of 50):  90%|█████████ | 9/10 [02:31<00:20, 20.07s/it]50/50
+greedy heldout500 (500 problems, chunks of 50): 100%|██████████| 10/10 [02:49<00:00, 16.98s/it]
+{
+ "acc_strict": 0.764,
+ "acc_lenient": 0.776,
+ "format_rate": 0.802,
+ "mean_steps": 2.816,
+ "mean_gen_tokens": 139.408,
+ "truncation_rate": 0.01,
+ "acc_chosen": 0.776,
+ "seconds": 169.8
+}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 93.91it/s]
+greedy heldout500 (500 problems, chunks of 50):   0%|          | 0/10 [00:00<?, ?it/s]50/50
+50/50
+greedy heldout500 (500 problems, chunks of 50):  20%|██        | 2/10 [00:20<01:21, 10.20s/it]50/50
+greedy heldout500 (500 problems, chunks of 50):  20%|██        | 2/10 [00:38<01:21, 10.20s/it]50/50
+greedy heldout500 (500 problems, chunks of 50):  40%|████      | 4/10 [00:41<01:02, 10.35s/it]50/50
+greedy heldout500 (500 problems, chunks of 50):  40%|████      | 4/10 [00:58<01:02, 10.35s/it]50/50
+greedy heldout500 (500 problems, chunks of 50):  60%|██████    | 6/10 [01:18<00:56, 14.11s/it]greedy heldout500 (500 problems, chunks of 50):  60%|██████    | 6/10 [01:28<00:56, 14.11s/it]50/50
+greedy heldout500 (500 problems, chunks of 50):  70%|███████   | 7/10 [01:42<00:49, 16.57s/it]50/50
+greedy heldout500 (500 problems, chunks of 50):  80%|████████  | 8/10 [02:06<00:37, 18.54s/it]50/50
+greedy heldout500 (500 problems, chunks of 50):  90%|█████████ | 9/10 [02:30<00:20, 20.04s/it]50/50
+greedy heldout500 (500 problems, chunks of 50): 100%|██████████| 10/10 [02:49<00:00, 16.95s/it]
+{
+ "acc_strict": 0.764,
+ "acc_lenient": 0.776,
+ "format_rate": 0.802,
+ "mean_steps": 2.816,
+ "mean_gen_tokens": 139.408,
+ "truncation_rate": 0.01,
+ "acc_chosen": 0.776,
+ "seconds": 169.5
+}

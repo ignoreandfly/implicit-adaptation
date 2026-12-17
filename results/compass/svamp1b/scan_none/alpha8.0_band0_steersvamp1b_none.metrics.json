@@ -1,0 +1,22 @@
+{
+  "acc_lenient": 0.31,
+  "acc_strict": 0.24666666666666667,
+  "eos_rate": 0.8266666666666667,
+  "mean_tok": 95.27666666666667,
+  "short_rate": 0.32666666666666666,
+  "leak_rate": 0.18,
+  "cfg": {
+    "steer": "svamp1b_none",
+    "band": 0,
+    "alpha": 8.0
+  },
+  "split": "svamp_dev",
+  "model": "olmo2-1b-base",
+  "adapter": null,
+  "n": 300,
+  "format": "chat",
+  "prefix": "",
+  "task": "gsm8k",
+  "instruction": "default",
+  "seconds": 101
+}

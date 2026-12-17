@@ -1,0 +1,1 @@
+rules {"ans_pen": -2, "astop_post": 5, "astop_pre": -10, "div": 1.5, "tok_down": -4, "tok_up": 1, "steer": "sft1b_rules", "band": 3, "alpha": 9.03}
