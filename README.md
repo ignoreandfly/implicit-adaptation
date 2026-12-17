@@ -1,6 +1,5 @@
-# Implicit Adaptation for Reasoning
+# Implicit Adaptation for Reasoning: How Much of Post-Training Can a Base Model Recover Without Training?
 
-**How much of post-training can a base model recover without training?**
 COMS 4705 final project. Siddhant Bharadwaj and Tanmay Gupta (TA mentor: Rohun Agrawal).
 The report is [COMS4705_FInal_Template.tex](COMS4705_FInal_Template.tex).
 
