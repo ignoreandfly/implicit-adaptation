@@ -7,7 +7,7 @@ rule-based adapter, combined with inference-time scaling, can bring out step-by-
 reasoning in models of 1B parameters or fewer, and how close it gets to models that went
 through SFT and RL.
 
-We evaluate on GSM8K first. To continue experiments on another GPU or machine, see [RUNBOOK.md](RUNBOOK.md). Task list and open decisions: [ROADMAP.md](ROADMAP.md).
+We evaluate on GSM8K first. To continue experiments on another GPU or machine, see [RUNBOOK.md](RUNBOOK.md). Task list and open decisions: [ROADMAP.md](misc/ROADMAP.md).
 
 ## Models
 
@@ -29,7 +29,7 @@ The names are defined in `common/models.py`.
 common/      model registry, prompt construction (plain / chat), jsonl I/O
 tasks/       gsm8k.py: loader (writes data/gsm8k/*.jsonl) + answer verifier
 evaluation/  generate.py (HF or vLLM generation + scoring), metrics.py (accuracy, pass@k, maj@k, format, steps, length)
-notebooks/   colab_baselines.ipynb: all baseline runs on Colab, results saved to Drive
+misc/notebooks/ colab_baselines.ipynb: all baseline runs on Colab, results saved to Drive
 adapters/    rule-based logits processors (TODO: Hewitt adapter)
 analysis/    summarize.py -> results/summary.csv
 data/        downloaded splits (gitignored)
@@ -387,7 +387,7 @@ another question's solution (Hewitt's exact test) all four models are at 88–94
   literature check: ReasonMaxxer (gold labels, independent rollouts), TTRL and self-training with majority
   rewards (sequence-level RL; collapse risk), self-consistency preference optimization; no prior work found
   combining all three ingredients.
-- Ideas that failed or were inconclusive at 1B but may work at larger scale are tracked in [SCALE_NOTES.md](SCALE_NOTES.md).
+- Ideas that failed or were inconclusive at 1B but may work at larger scale are tracked in [SCALE_NOTES.md](misc/SCALE_NOTES.md).
 
 - **Run the winning methods on OLMo 2 1B SFT (and DPO / Instruct).** Majority vote only helps on
   questions the model gets right more than half the time ([SLM-MUX](https://arxiv.org/abs/2510.05077));
@@ -404,7 +404,7 @@ whether DTR (which does not predict correctness on our greedy outputs) works wit
 
 ## Running on Colab
 
-`notebooks/colab_baselines.ipynb` runs a 50-question smoke test per model, then the full test
+`misc/notebooks/colab_baselines.ipynb` runs a 50-question smoke test per model, then the full test
 set. Finished runs are skipped, so re-running after a disconnect resumes.
 
 - **VS Code + Google Colab extension:** open the notebook, *Select Kernel > Colab > New Colab

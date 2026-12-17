@@ -2,6 +2,7 @@ data/
 __pycache__/
 *.pyc
 results/**/*.generations.jsonl
+misc/results/**/*.generations.jsonl
 .ipynb_checkpoints/
 logs/
 

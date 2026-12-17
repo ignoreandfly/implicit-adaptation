@@ -2,7 +2,7 @@
 
 For anyone (a teammate, or a Claude session) continuing this project on a different GPU. It covers setup, the
 pending experiments with exact commands, memory needs, and the pitfalls we hit. Project context and all results
-are in [README.md](README.md); ideas to revisit at larger scale are in [SCALE_NOTES.md](SCALE_NOTES.md).
+are in [README.md](README.md); ideas to revisit at larger scale are in [SCALE_NOTES.md](misc/SCALE_NOTES.md).
 
 Last updated: 2026-11-23.
 
@@ -106,7 +106,7 @@ Lessons so far: unbounded `--loss adv` at lr 1e-4 destroys the model; lr <= 2e-5
 ## 4. Pitfalls we hit (please read)
 
 - **Shared GPUs + vLLM start-up**: vLLM 0.9.2 fails with "Engine core initialization failed" when other processes'
-  memory changes during its start-up profiling. Retry with waits (see `scripts/queue_base_fork_lora.sh`) or use the
+  memory changes during its start-up profiling. Retry with waits (see `misc/scripts/queue_base_fork_lora.sh`) or use the
   HF path. Check free memory first: `nvidia-smi --query-gpu=index,memory.free --format=csv`.
 - **Waiting on other jobs**: never wait with `pgrep -f "<pattern>"` — the pattern also matches the shell that
   launched the waiter, so it waits forever (this happened four times). Wait on a PID, a result file, or free GPU
@@ -125,7 +125,7 @@ Lessons so far: unbounded `--loss adv` at lr 1e-4 destroys the model; lr <= 2e-5
 
 Commit code and small metrics files (`results/**/*.metrics.json`, `summary.json`, `fork_lora_config.json`), never
 `data/`, generations, model weights or PDFs; end commit messages with the co-author line used in this repo. Add new
-numbers to the relevant README section, and failed-at-1B ideas to `SCALE_NOTES.md`.
+numbers to the relevant README section, and failed-at-1B ideas to `misc/SCALE_NOTES.md`.
 
 ## 6. Running the 7B jobs on GCP (added 2026-11-23)
 
