@@ -1,0 +1,54 @@
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.00s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.86it/s]
+25/300
+50/300
+75/300
+100/300
+125/300
+150/300
+175/300
+200/300
+225/300
+250/300
+275/300
+300/300
+single                       0.325
+majority                     0.567
+oracle                       0.777
+eba                          0.440
+eba_mean                     0.437
+centroid                     0.413
+borda0.5:self_certainty      0.553
+borda1.0:self_certainty      0.553
+dc10:dc_lowest               0.460
+dc90:dc_lowest               0.577
+dc10:dc_bottom10             0.450
+dc90:dc_bottom10             0.573
+dc10:dc_tail                 0.230
+dc90:dc_tail                 0.547
+best:neg_entropy             0.407
+best:self_certainty          0.350
+best:answer_conf             0.420
+best:dtr                     0.370
+best:dtr50                   0.303
+best:dc_lowest               0.460
+best:dc_bottom10             0.450
+best:dc_tail                 0.230
+best:neg_length              0.417
+top50:neg_entropy            0.510
+top50:self_certainty         0.530
+top50:answer_conf            0.547
+top50:dtr                    0.493
+top50:dtr50                  0.447
+top50:dc_lowest              0.533
+top50:dc_bottom10            0.523
+top50:dc_tail                0.453
+top50:neg_length             0.537
+wvote:neg_entropy            0.537
+wvote:self_certainty         0.520
+wvote:answer_conf            0.563
+wvote:dtr                    0.520
+wvote:dtr50                  0.493
+wvote:dc_lowest              0.557
+wvote:dc_bottom10            0.557
+wvote:dc_tail                0.473
+wvote:neg_length             0.553

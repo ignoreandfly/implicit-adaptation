@@ -1,0 +1,22 @@
+{
+  "acc_lenient": 0.21,
+  "acc_strict": 0.20333333333333334,
+  "eos_rate": 0.76,
+  "mean_tok": 158.31333333333333,
+  "short_rate": 0.26666666666666666,
+  "leak_rate": 0.2966666666666667,
+  "cfg": {
+    "steer": "none1b",
+    "band": 1,
+    "alpha": 11.76
+  },
+  "split": "compass_scan",
+  "model": "olmo2-1b-base",
+  "adapter": null,
+  "n": 300,
+  "format": "chat",
+  "prefix": "",
+  "task": "gsm8k",
+  "instruction": "default",
+  "seconds": 96
+}

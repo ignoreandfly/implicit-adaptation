@@ -1,0 +1,69 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/sb5435/ARNI/misc/implicit-adaptation/methods/run.py", line 151, in <module>
+    main()
+  File "/home/sb5435/ARNI/misc/implicit-adaptation/methods/run.py", line 115, in main
+    tok = AutoTokenizer.from_pretrained(hf_id)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sb5435/ia_envs/ia/lib/python3.11/site-packages/transformers/models/auto/tokenization_auto.py", line 1050, in from_pretrained
+    return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sb5435/ia_envs/ia/lib/python3.11/site-packages/transformers/tokenization_utils_base.py", line 2014, in from_pretrained
+    return cls._from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sb5435/ia_envs/ia/lib/python3.11/site-packages/transformers/tokenization_utils_base.py", line 2260, in _from_pretrained
+    tokenizer = cls(*init_inputs, **init_kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sb5435/ia_envs/ia/lib/python3.11/site-packages/transformers/models/gpt2/tokenization_gpt2_fast.py", line 96, in __init__
+    super().__init__(
+  File "/home/sb5435/ia_envs/ia/lib/python3.11/site-packages/transformers/tokenization_utils_fast.py", line 117, in __init__
+    fast_tokenizer = TokenizerFast.from_file(fast_tokenizer_file)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Exception: EOF while parsing a value at line 495584 column 6
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/sb5435/ARNI/misc/implicit-adaptation/methods/run.py", line 151, in <module>
+    main()
+  File "/home/sb5435/ARNI/misc/implicit-adaptation/methods/run.py", line 115, in main
+    tok = AutoTokenizer.from_pretrained(hf_id)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sb5435/ia_envs/ia/lib/python3.11/site-packages/transformers/models/auto/tokenization_auto.py", line 1050, in from_pretrained
+    return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sb5435/ia_envs/ia/lib/python3.11/site-packages/transformers/tokenization_utils_base.py", line 2014, in from_pretrained
+    return cls._from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sb5435/ia_envs/ia/lib/python3.11/site-packages/transformers/tokenization_utils_base.py", line 2260, in _from_pretrained
+    tokenizer = cls(*init_inputs, **init_kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sb5435/ia_envs/ia/lib/python3.11/site-packages/transformers/models/gpt2/tokenization_gpt2_fast.py", line 96, in __init__
+    super().__init__(
+  File "/home/sb5435/ia_envs/ia/lib/python3.11/site-packages/transformers/tokenization_utils_fast.py", line 117, in __init__
+    fast_tokenizer = TokenizerFast.from_file(fast_tokenizer_file)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Exception: EOF while parsing a value at line 495584 column 6
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/sb5435/ARNI/misc/implicit-adaptation/methods/run.py", line 151, in <module>
+    main()
+  File "/home/sb5435/ARNI/misc/implicit-adaptation/methods/run.py", line 115, in main
+    tok = AutoTokenizer.from_pretrained(hf_id)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sb5435/ia_envs/ia/lib/python3.11/site-packages/transformers/models/auto/tokenization_auto.py", line 1050, in from_pretrained
+    return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sb5435/ia_envs/ia/lib/python3.11/site-packages/transformers/tokenization_utils_base.py", line 2014, in from_pretrained
+    return cls._from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sb5435/ia_envs/ia/lib/python3.11/site-packages/transformers/tokenization_utils_base.py", line 2260, in _from_pretrained
+    tokenizer = cls(*init_inputs, **init_kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sb5435/ia_envs/ia/lib/python3.11/site-packages/transformers/models/gpt2/tokenization_gpt2_fast.py", line 96, in __init__
+    super().__init__(
+  File "/home/sb5435/ia_envs/ia/lib/python3.11/site-packages/transformers/tokenization_utils_fast.py", line 117, in __init__
+    fast_tokenizer = TokenizerFast.from_file(fast_tokenizer_file)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Exception: EOF while parsing a value at line 495584 column 6

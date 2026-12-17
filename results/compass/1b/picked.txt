@@ -1,0 +1,2 @@
+rules {"ans_pen": -2, "astop_post": 5, "astop_pre": -10, "div": 1.5, "tok_down": -4, "tok_up": 1, "steer": "rules1b", "band": 0, "alpha": 16.0}
+none {"steer": "none1b", "band": 0, "alpha": 8.0}

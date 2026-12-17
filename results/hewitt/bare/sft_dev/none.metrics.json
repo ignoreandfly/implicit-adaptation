@@ -1,0 +1,16 @@
+{
+  "acc_lenient": 0.615,
+  "acc_strict": 0.02,
+  "eos_rate": 0.95,
+  "mean_tok": 177.85,
+  "short_rate": 0.0,
+  "leak_rate": 0.0,
+  "cfg": {},
+  "split": "dev",
+  "model": "olmo2-1b-sft",
+  "n": 200,
+  "format": "chat",
+  "prefix": "",
+  "instruction": "bare",
+  "seconds": 63
+}

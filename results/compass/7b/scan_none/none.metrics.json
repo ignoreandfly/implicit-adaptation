@@ -1,0 +1,18 @@
+{
+  "acc_lenient": 0.6966666666666667,
+  "acc_strict": 0.66,
+  "eos_rate": 0.9,
+  "mean_tok": 179.03666666666666,
+  "short_rate": 0.04666666666666667,
+  "leak_rate": 0.10333333333333333,
+  "cfg": {},
+  "split": "compass_scan",
+  "model": "olmo2-7b-base",
+  "adapter": null,
+  "n": 300,
+  "format": "chat",
+  "prefix": "",
+  "task": "gsm8k",
+  "instruction": "default",
+  "seconds": 356
+}

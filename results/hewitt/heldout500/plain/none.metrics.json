@@ -1,0 +1,15 @@
+{
+  "acc_lenient": 0.07,
+  "acc_strict": 0.0,
+  "eos_rate": 0.198,
+  "mean_tok": 318.552,
+  "short_rate": 0.03,
+  "leak_rate": 0.0,
+  "cfg": {},
+  "split": "heldout500",
+  "model": "olmo2-1b-base",
+  "n": 500,
+  "format": "plain",
+  "prefix": "",
+  "seconds": 301
+}

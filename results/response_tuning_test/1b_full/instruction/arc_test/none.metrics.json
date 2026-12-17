@@ -1,0 +1,18 @@
+{
+  "acc_lenient": 0.20563139931740615,
+  "acc_strict": 0.20563139931740615,
+  "eos_rate": 0.9104095563139932,
+  "mean_tok": 76.68430034129693,
+  "short_rate": 0.02303754266211604,
+  "leak_rate": 0.0,
+  "cfg": {},
+  "split": "test",
+  "model": "/home/sb5435/ia_ckpt/rt/instruction_e5",
+  "adapter": null,
+  "n": 1172,
+  "format": "chat",
+  "prefix": "",
+  "task": "arc",
+  "instruction": "default",
+  "seconds": 357
+}

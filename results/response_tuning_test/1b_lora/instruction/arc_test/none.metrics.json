@@ -1,0 +1,18 @@
+{
+  "acc_lenient": 0.2295221843003413,
+  "acc_strict": 0.2295221843003413,
+  "eos_rate": 0.893344709897611,
+  "mean_tok": 81.39761092150171,
+  "short_rate": 0.017064846416382253,
+  "leak_rate": 0.0,
+  "cfg": {},
+  "split": "test",
+  "model": "olmo2-1b-base",
+  "adapter": "/home/sb5435/ia_ckpt/rt_lora/1b_instruction_e7",
+  "n": 1172,
+  "format": "chat",
+  "prefix": "",
+  "task": "arc",
+  "instruction": "default",
+  "seconds": 361
+}

@@ -1,0 +1,22 @@
+{
+  "acc_lenient": 0.7039249146757679,
+  "acc_strict": 0.7039249146757679,
+  "eos_rate": 0.9820819112627986,
+  "mean_tok": 62.927474402730375,
+  "short_rate": 0.5298634812286689,
+  "leak_rate": 0.0034129692832764505,
+  "cfg": {
+    "steer": "7b_none",
+    "band": 0,
+    "alpha": 16.0
+  },
+  "split": "test",
+  "model": "olmo2-7b-base",
+  "adapter": null,
+  "n": 1172,
+  "format": "chat",
+  "prefix": "",
+  "task": "arc",
+  "instruction": "default",
+  "seconds": 968
+}

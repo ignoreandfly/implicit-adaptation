@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/sb5435/ARNI/misc/implicit-adaptation/analysis/lora_combo.py", line 12, in <module>
+    d, c = t.rsplit(":", 1); L = load_file(f"{d}/adapter_model.safetensors"); ks = [k for k in L if k.endswith("lora_A.weight")]; assert len(ks) == 64, len(ks)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sb5435/ia_envs/ia/lib/python3.11/site-packages/safetensors/torch.py", line 359, in load_file
+    with safe_open(filename, framework="pt", device=device, backend=backend) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: No such file or directory: /home/sb5435/ia_ckpt/final/sft_s1/c_correct/adapter_model.safetensors

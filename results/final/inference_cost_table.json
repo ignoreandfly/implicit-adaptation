@@ -1,0 +1,18 @@
+{
+ "olmo2-1b-base": {
+  "none": 17.4,
+  "rules": 29.8,
+  "vote8": 28.45,
+  "vote64": 38.0,
+  "any64": 85.2,
+  "sample1": 15.378125
+ },
+ "olmo2-1b-instruct": {
+  "none": 68.0,
+  "rules": 68.8,
+  "vote8": 74.725,
+  "vote64": 77.2,
+  "any64": 94.0,
+  "sample1": 67.209375
+ }
+}

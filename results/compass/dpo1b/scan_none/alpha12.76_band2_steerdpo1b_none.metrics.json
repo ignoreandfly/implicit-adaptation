@@ -1,0 +1,22 @@
+{
+  "acc_lenient": 0.64,
+  "acc_strict": 0.45,
+  "eos_rate": 0.9633333333333334,
+  "mean_tok": 166.23333333333332,
+  "short_rate": 0.0,
+  "leak_rate": 0.0,
+  "cfg": {
+    "steer": "dpo1b_none",
+    "band": 2,
+    "alpha": 12.76
+  },
+  "split": "compass_scan",
+  "model": "olmo2-1b-dpo",
+  "adapter": null,
+  "n": 300,
+  "format": "chat",
+  "prefix": "",
+  "task": "gsm8k",
+  "instruction": "default",
+  "seconds": 93
+}

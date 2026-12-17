@@ -1,0 +1,63 @@
+greedy heldout500 (500 problems, chunks of 50):   0%|          | 0/10 [00:00<?, ?it/s]50/50
+50/50
+greedy heldout500 (500 problems, chunks of 50):  20%|██        | 2/10 [00:37<02:28, 18.51s/it]50/50
+greedy heldout500 (500 problems, chunks of 50):  20%|██        | 2/10 [00:50<02:28, 18.51s/it]50/50
+greedy heldout500 (500 problems, chunks of 50):  40%|████      | 4/10 [01:14<01:51, 18.55s/it]greedy heldout500 (500 problems, chunks of 50):  40%|████      | 4/10 [01:30<01:51, 18.55s/it]50/50
+50/50
+greedy heldout500 (500 problems, chunks of 50):  60%|██████    | 6/10 [01:46<01:10, 17.56s/it]greedy heldout500 (500 problems, chunks of 50):  60%|██████    | 6/10 [02:00<01:10, 17.56s/it]50/50
+50/50
+greedy heldout500 (500 problems, chunks of 50):  80%|████████  | 8/10 [02:29<00:38, 19.01s/it]50/50
+greedy heldout500 (500 problems, chunks of 50):  90%|█████████ | 9/10 [03:02<00:22, 22.10s/it]50/50
+greedy heldout500 (500 problems, chunks of 50): 100%|██████████| 10/10 [03:24<00:00, 22.19s/it]greedy heldout500 (500 problems, chunks of 50): 100%|██████████| 10/10 [03:24<00:00, 20.49s/it]
+{
+ "acc_strict": 0.692,
+ "acc_lenient": 0.698,
+ "format_rate": 0.73,
+ "mean_steps": 2.504,
+ "mean_gen_tokens": 142.644,
+ "truncation_rate": 0.004,
+ "acc_chosen": 0.698,
+ "seconds": 204.9
+}
+greedy heldout500 (500 problems, chunks of 50):   0%|          | 0/10 [00:00<?, ?it/s]50/50
+greedy heldout500 (500 problems, chunks of 50):  10%|█         | 1/10 [00:35<05:21, 35.78s/it]50/50
+greedy heldout500 (500 problems, chunks of 50):  20%|██        | 2/10 [01:09<04:36, 34.52s/it]50/50
+50/50
+greedy heldout500 (500 problems, chunks of 50):  40%|████      | 4/10 [01:46<02:26, 24.35s/it]greedy heldout500 (500 problems, chunks of 50):  40%|████      | 4/10 [02:00<02:26, 24.35s/it]50/50
+50/50
+greedy heldout500 (500 problems, chunks of 50):  60%|██████    | 6/10 [02:18<01:22, 20.57s/it]greedy heldout500 (500 problems, chunks of 50):  60%|██████    | 6/10 [02:30<01:22, 20.57s/it]50/50
+50/50
+greedy heldout500 (500 problems, chunks of 50):  80%|████████  | 8/10 [03:17<00:48, 24.07s/it]50/50
+greedy heldout500 (500 problems, chunks of 50):  90%|█████████ | 9/10 [03:51<00:26, 26.43s/it]50/50
+greedy heldout500 (500 problems, chunks of 50): 100%|██████████| 10/10 [04:02<00:00, 24.26s/it]
+{
+ "acc_strict": 0.692,
+ "acc_lenient": 0.698,
+ "format_rate": 0.73,
+ "mean_steps": 2.504,
+ "mean_gen_tokens": 142.644,
+ "truncation_rate": 0.004,
+ "acc_chosen": 0.698,
+ "seconds": 242.6
+}
+greedy heldout500 (500 problems, chunks of 50):   0%|          | 0/10 [00:00<?, ?it/s]50/50
+greedy heldout500 (500 problems, chunks of 50):  10%|█         | 1/10 [00:35<05:18, 35.40s/it]50/50
+greedy heldout500 (500 problems, chunks of 50):  20%|██        | 2/10 [01:26<05:54, 44.37s/it]50/50
+greedy heldout500 (500 problems, chunks of 50):  30%|███       | 3/10 [02:03<04:47, 41.06s/it]50/50
+greedy heldout500 (500 problems, chunks of 50):  40%|████      | 4/10 [03:18<05:28, 54.75s/it]50/50
+greedy heldout500 (500 problems, chunks of 50):  50%|█████     | 5/10 [04:04<04:17, 51.52s/it]50/50
+greedy heldout500 (500 problems, chunks of 50):  60%|██████    | 6/10 [04:34<02:56, 44.09s/it]50/50
+greedy heldout500 (500 problems, chunks of 50):  70%|███████   | 7/10 [05:11<02:04, 41.65s/it]50/50
+greedy heldout500 (500 problems, chunks of 50):  80%|████████  | 8/10 [06:00<01:28, 44.07s/it]50/50
+greedy heldout500 (500 problems, chunks of 50):  90%|█████████ | 9/10 [06:35<00:41, 41.27s/it]50/50
+greedy heldout500 (500 problems, chunks of 50): 100%|██████████| 10/10 [06:55<00:00, 34.88s/it]greedy heldout500 (500 problems, chunks of 50): 100%|██████████| 10/10 [06:55<00:00, 41.59s/it]
+{
+ "acc_strict": 0.692,
+ "acc_lenient": 0.698,
+ "format_rate": 0.73,
+ "mean_steps": 2.504,
+ "mean_gen_tokens": 142.644,
+ "truncation_rate": 0.004,
+ "acc_chosen": 0.698,
+ "seconds": 415.9
+}

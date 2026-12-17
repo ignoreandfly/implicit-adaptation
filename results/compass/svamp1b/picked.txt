@@ -1,0 +1,2 @@
+none {"steer": "svamp1b_none", "band": 1, "alpha": 15.91}
+rules {"ans_pen": -2, "astop_post": 5, "astop_pre": -10, "div": 1.5, "tok_down": -4, "tok_up": 1, "steer": "svamp1b_rules", "band": 0, "alpha": 8.0}

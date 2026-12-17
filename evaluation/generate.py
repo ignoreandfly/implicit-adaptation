@@ -168,6 +168,8 @@ def main():
     tok.padding_side = "left"
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
+    if fmt == "chat" and tok.chat_template is None:   # Base: borrow SFT's template, as adapters/hewitt_rules.py does
+        tok.chat_template = AutoTokenizer.from_pretrained(resolve("olmo2-1b-sft")[0]).chat_template
     exemplars = []
     if args.few_shot:
         exemplars = random.Random(args.seed).sample(read_jsonl(f"{data_dir}/train.jsonl"), args.few_shot)

@@ -1,0 +1,1 @@
+none {"steer": "7b_none", "band": 0, "alpha": 16.0}

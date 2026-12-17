@@ -1,0 +1,16 @@
+model	method	gsm8k_test_acc	gsm8k_test_noparse	gsm8k_test_acc_parsed	gsm8k_svamp_acc	gsm8k_svamp_noparse	gsm8k_svamp_acc_parsed	arc_test_acc	arc_test_noparse	arc_test_acc_parsed
+1b	Base	0.174	0.031	0.179	0.270	0.040	0.281	0.177	0.395	0.293
+1b	Base + rules	0.295	0.001	0.295	0.317	0.000	0.317	0.181	0.429	0.317
+1b	Response tuning (full)	0.365	0.000	0.365	0.410	0.000	0.410	0.136	0.602	0.340
+1b	Instruction tuning (full)	0.359	0.000	0.359	0.367	0.000	0.367	0.206	0.373	0.328
+1b	Response tuning (LoRA)	0.294	0.000	0.294	0.410	0.000	0.410	0.087	0.769	0.376
+1b	Instruction tuning (LoRA)	0.343	0.000	0.343	0.390	0.000	0.390	0.230	0.332	0.344
+1b	SFT	0.594	0.001	0.594	0.617	0.000	0.617	0.329	0.148	0.387
+1b	Instruct									
+1b	Instruct + rules									
+7b	Base	0.669	0.019	0.682	0.627	0.040	0.653	0.706	0.015	0.717
+7b	Base + rules	0.720	0.000	0.720	0.693	0.000	0.693	0.720	0.011	0.728
+7b	Response tuning (LoRA)	0.659	0.000	0.659	0.590	0.000	0.590	0.661	0.008	0.666
+7b	Instruction tuning (LoRA)	0.657	0.000	0.657	0.630	0.000	0.630	0.723	0.015	0.733
+7b	SFT	0.755	0.000	0.755	0.810	0.000	0.810	0.784	0.006	0.789
+7b	Instruct									
