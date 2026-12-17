@@ -94,8 +94,8 @@
   improves every Base model on every dataset and closes a quarter (1B) and a third (7B) of the GSM8K gap
   to the fully post-trained model, more than a learned activation-steering baseline. Response tuning
   matches instruction tuning at 1B. An analysis of model outputs shows that the recovered gain is
-  behaviour: reasoning before answering, then stopping. What remains is selection: at most of its
-  errors, Base ranks the correct number second, and fixed rules cannot choose it.
+  behaviour: reasoning before answering, then stopping. What remains is selection: where it departs
+  from a correct solution, Base often ranks the correct number second, and fixed rules cannot choose it. Our code is available at \url{https://github.com/ignoreandfly/implicit-adaptation}.
 \end{abstract}
 
 
@@ -160,9 +160,9 @@ We study this question with OLMo 2 \citep{olmo2} at 1B and 7B parameters on GSM8
 \begin{itemize}
   \item \textbf{A rule adapter for reasoning.} Following \citet{hewitt2024instruction}, we write a small rule-based adapter that changes next-token scores at decoding time with three hand-written rules: answer-tied stopping, a few fixed token shifts, and a diversity penalty (Figure~\ref{fig:method}). A single frozen set of these rules raises GSM8K accuracy from 17.4\% to 29.5\% at 1B and from 66.9\% to 72.0\% at 7B, without any training. At 7B this closes a third of the gap to the fully post-trained Instruct model (82.9\%) and more than half of the gap to SFT (75.5\%). A learned steering baseline, COMPASS \citep{dutta2026compass}, gains on the math datasets (up to 4.6 points at 7B) but never matches the rules, and it does not help on ARC.
   \item \textbf{Response tuning for reasoning.} We fine-tune the 1B base model on answers alone, with the question removed. It reaches 36.5\% on GSM8K, matching standard fine-tuning on question--answer pairs (35.9\%).
-  \item \textbf{An analysis of where the base model fails.} The gains come from correcting behaviour, not adding skill: the base model often answers before reasoning, cuts its reasoning short, repeats itself, or never states an answer, and the rules remove these failures. Where behaviour is not the bottleneck, the methods do little: accuracy among answered ARC questions is unchanged, and the rules do not help the already-tuned Instruct model. The rules are also specific to the model they were written for: a length rule tuned at 1B lowers 7B accuracy to 54.0\%, because it cuts off reasoning that the larger model needs.
+  \item \textbf{An analysis of where the base model fails.} The gains come mostly from correcting behaviour: the base model often answers before reasoning, cuts its reasoning short, repeats itself, or never states an answer, and the rules remove these failures. Where behaviour is not the bottleneck, the methods do little: on ARC, 1B Base answers only 60.5\% of questions and accuracy on answered ones moves only from 29.3\% to 31.7\%, and the rules do not help the already-tuned Instruct model. The rules are also specific to the model they were written for: a length rule tuned at 1B lowers 7B accuracy to 54.0\%, because it cuts off reasoning that the larger model needs.
 \end{itemize}
-Overall, the gain from post-training splits into two parts. \emph{Behaviour}, which SFT mostly provides, can be recovered without training. \emph{Selection}, choosing the right quantity among candidates the base model already ranks highly, is what RL adds; it cannot be recovered by fixed rules and needs training or many samples.
+Overall, the gain from post-training splits into two parts. \emph{Behaviour} can be recovered without training. \emph{Selection}, choosing the right quantity among candidates the base model already ranks highly, cannot be recovered by fixed rules and needs training or many samples.
 
 \begin{figure}[t]
   \centering
@@ -243,7 +243,7 @@ in Base outputs on dev problems (Table~\ref{tab:behaviour}):
   that sentence. \citeauthor{hewitt2024instruction} instead raise the end-of-sequence score with length;
   we replaced this because a length tuned at 1B cuts off 7B reasoning (Section~\ref{sec:analysis}).
   \item \textbf{Diversity penalty.} To break loops, we subtract 1.5 from every token already in the
-  response, as \citeauthor{hewitt2024instruction} do.
+response, as \citeauthor{hewitt2024instruction} do. Exempting digits, so that numbers can be reused, lowered 1B GSM8K dev accuracy (33.0\% to 30.5\%).
 \end{itemize}
 We designed the rules on 1B GSM8K dev, first each rule alone and then in combination. We then scored
 four candidate rule sets on the dev sets of all three datasets at both sizes and froze the one with the
@@ -408,7 +408,7 @@ already behaves as the rules would make it.
 \section{Analysis}
 \label{sec:analysis}
 
-\paragraph{Rules fix behaviour, not skill.}
+\paragraph{Rules fix mostly behaviour.}
 Table~\ref{tab:behaviour} splits GSM8K performance into behaviour, measured without the gold answer,
 and skill, measured as accuracy on outputs that actually reason. At 1B, Base states an answer before any
 reasoning on 37.8\% of problems; the rules cut this to 6.8\%. They also reduce outputs that never stop
@@ -477,8 +477,8 @@ differs from SFT's. The first differences are mostly stylistic openings, which r
 ones are mostly numbers. Among 111 number tokens where Base disagrees with SFT, the correct number is
 Base's second choice 58\% of the time and in its top five 78\% of the time. For operands, the correct
 number already appears in the context 92\% of the time. These are near-misses in choosing which quantity
-to use; Figure~\ref{fig:failure} shows a typical case. They are also the kind of change RL makes: as noted
-in the introduction, RL mostly promotes the model's second choice. A fixed rule cannot do this, because
+to use; Figure~\ref{fig:failure} shows a typical case. This resembles what we measured for RL in our milestone,
+which mostly promotes the model's second choice, although here the comparison is with SFT. A fixed rule cannot do this, because
 it would have to know which number is right: a rule that boosts numbers already in the context lowered
 dev accuracy (32.5\% to 29.5\%).
 
@@ -488,6 +488,8 @@ dev accuracy (32.5\% to 29.5\%).
 \fbox{\parbox{0.96\textwidth}{%
 \textbf{Problem.} Two years ago, Jared was twice as old as Tom. If Tom will be 30 in five years, how old
 is Jared now? \hfill \emph{Gold: 48}\\[4pt]
+\textbf{1B Base} (wrong). Jared is 30 - 5 = 25 years old. Jared is 25 + 2 = 27 years old. The answer
+is: \textbf{27}\\[4pt]
 \textbf{1B Base + rules} (wrong). \ldots Tom is currently 30 - 5 = 25 years old. So, Jared is twice as
 old as Tom, which means Jared is 2 * 25 = 50 years old. The answer is: \textbf{50}\\[4pt]
 \textbf{1B SFT} (correct). \ldots his current age is 30 - 5 = 25 years. Two years ago, Tom's age was
@@ -495,8 +497,9 @@ old as Tom, which means Jared is 2 * 25 = 50 years old. The answer is: \textbf{5
 2 * 23 = 46 years. \ldots The answer is \textbf{48}.\\[4pt]
 \textbf{1B Base, fed SFT's solution,} at ``\ldots so Jared's age two years ago was \_\_'': it prefers
 \emph{23}, Tom's age ($p = 0.66$), over SFT's \emph{2}, the start of 2 * 23 ($p = 0.32$).}}
-\caption{A 1B failure the rules cannot fix (GSM8K dev). With the rules, Base reasons, states an answer
-and stops, but uses Tom's current age where his age two years ago is needed. Fed SFT's correct solution,
+\caption{A 1B failure the rules cannot fix (GSM8K dev). Without the rules, Base confuses Jared with Tom
+and never uses ``twice''. With the rules, it sets up the right relation and stops after the answer, but
+uses Tom's current age where his age two years ago is needed. Fed SFT's correct solution,
 Base still ranks the wrong quantity first and the right one second.}
 \label{fig:failure}
 \end{figure}
@@ -506,23 +509,29 @@ We asked how much of the gain from post-training, which ends in RL, a base model
 training. On OLMo 2, a single frozen set of three hand-written decoding rules recovers a quarter (1B) to a
 third (7B) of the GSM8K gap between Base and Instruct in one greedy pass, more than a learned steering
 baseline, and response tuning on 1,000 answers matches instruction tuning at 1B. The recovered part is
-behaviour: reasoning before answering, stating an answer and stopping, which SFT mostly provides. The rest
+behaviour: reasoning before answering, stating an answer and stopping. The rest
 is selection. Base usually has a correct answer among its samples and ranks the right quantity second at
-most of its errors, but neither rules nor majority voting choose it reliably. This is the change RL makes,
-and it requires training. In our milestone, training SFT on its own correct and incorrect solutions closed
+most positions where it departs from a correct solution, but neither rules nor majority voting choose it reliably; that requires training. In our milestone, training SFT on its own correct and incorrect solutions closed
 about 60\% of the SFT-to-Instruct gap on GSM8K (58.2\% to 64.1\%; Instruct 68.1\%), so a small amount of
 targeted training can supply it.
 
-Our study has clear limits. We use one model family and three datasets, at two sizes. The rules are
+Our study has clear limits. We use one model family and three datasets, at two sizes. Following \citet{hewitt2024instruction}, we give Base the chat template and do not study prompting. The rules are
 hand-written and model-specific: a stopping rule tuned at 1B hurts 7B badly. At 7B, response and
 instruction tuning use LoRA, and the token-level analysis covers 1B dev problems only. A natural next step
 is to add the missing selection cheaply, for example by training only at the positions where Base ranks the
-correct token second.
+correct token second. Another is tool use: a calculator could fix the arithmetic slips that remain, and a
+preliminary run suggests a small gain.
 
 \newpage 
 
 \paragraph{Team contributions}
-This paragraph should precede references and does \textbf{not} counts towards the page limit. Here, write a brief summary of what each team member did for the project (about 1 or 2 sentences per person).  We will read these descriptions. For almost all teams, it will have no effect (i.e. team members all receive same grade), but for teams with considerably unequal contribution, we may investigate and/or give different grades to team members.
+Siddhant Bharadwaj built the evaluation harness and the rule-based decoding adapter, ran the rule ablations and
+inference-time baselines, and ran the response-tuning and instruction-tuning experiments. He also ran the
+milestone's fine-tuning experiments (rejection-sampling fine-tuning, ReasonMaxxer and contrastive weight extrapolation).
+Tanmay Gupta set up and ran the cloud (GCP) experiments, including the 7B runs, ran the COMPASS baseline experiments,
+explored adding a calculator tool to the rule adapter, and reran all fine-tuning methods in a single setup with paired
+significance tests. Both authors designed the study, analysed the results and wrote the
+report together.
 
 \bibliographystyle{unsrtnat}
 \bibliography{references}

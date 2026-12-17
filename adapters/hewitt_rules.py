@@ -18,6 +18,8 @@ Rules (weights tuned on GSM8K dev only, then frozen):
   Opening rule (optional) at the first response token only, + open * (share of the token among first tokens of
                        correct answers - share among wrong answers), measured on heldout500 (GSM8K train) with the same
                        rules; the token-space version of COMPASS's first-token target (Dutta et al. 2026, Eq. 7).
+  Calculator (optional, "calc") when the response ends in an arithmetic expression and "=", force the computed result
+                       (adapters/calculator.py); the model still picks the numbers and operations.
   3. Diversity         -div on every token already in the response (Hewitt -1.5). Variant div_nodigit exempts
                        tokens made only of digits / arithmetic / punctuation, since math repeats them.
 
@@ -54,6 +56,9 @@ def verify_arc(output, answer):
     m = _ARC_ANS.search(output)
     a = m.group(1) if m else None
     return {"strict_answer": a, "lenient_answer": a, "strict_correct": a == answer, "lenient_correct": a == answer}
+
+
+CALC_STATS = {"calls": 0, "rows_changed": set()}
 
 
 EXEMPT_CHARS = set(string.digits + string.punctuation + " \n\t")
@@ -101,7 +106,7 @@ SENT_END = [".", ".\n", ".\n\n"]
 
 class Rules(LogitsProcessor):
     def __init__(self, cfg, tok, V, prompt_len, device):
-        self.c, self.P = cfg, prompt_len
+        self.c, self.P, self.row0 = cfg, prompt_len, 0
         self.eos = tok.eos_token_id
         self.static = torch.zeros(V, device=device)
         if cfg.get("tok_down"):
@@ -135,6 +140,10 @@ class Rules(LogitsProcessor):
         if cfg.get("ans_pen") and not cfg.get("ans_l0"):  # ans_l0: penalize " answer" only in the first ans_l0 tokens
             self.static[self.ans] += cfg["ans_pen"]
         self.exempt = exempt_mask(tok, V, device) if cfg.get("div_nodigit") else None
+        if cfg.get("calc"):
+            self.tok, self.digit_c = tok, digit_mask(tok, V, device)
+            self.queue, self.block = {}, set()
+            self.dollar = set(ids_of(tok, ["$", " $"]))
 
     def __call__(self, input_ids, scores):
         scores = scores.float().log_softmax(-1) + self.static
@@ -179,6 +188,40 @@ class Rules(LogitsProcessor):
             if self.c.get("div_nodigit"):
                 used &= ~self.exempt
             scores = scores - self.c["div"] * used.float()
+        if self.c.get("calc") and n > 0:
+            scores = self._calc(input_ids, scores)
+        return scores
+
+    def _calc(self, input_ids, scores):
+        """Force the result of a finished arithmetic expression (see adapters/calculator.py)."""
+        from adapters.calculator import result_for
+        for b in range(input_ids.shape[0]):
+            if self.queue.get(b):  # still writing a forced result
+                force = self.queue[b].pop(0)
+                if not self.queue[b]:
+                    self.block.add(b)
+            elif b in self.block:  # the step after a forced result: no digits appended to it
+                self.block.discard(b)
+                scores[b, self.digit_c] = float("-inf")
+                continue
+            else:
+                tail = self.tok.decode(input_ids[b, self.P:][-40:].tolist())
+                if not tail.rstrip(" $").endswith("="):
+                    continue
+                if not tail.rstrip().endswith("$") and int(scores[b].argmax()) in self.dollar:
+                    continue  # let the model write its "$" first, then force the number
+                r = result_for(tail)
+                if r is None:
+                    continue
+                ids = self.tok.encode(r[0], add_special_tokens=False)
+                CALC_STATS["calls"] += 1
+                CALC_STATS["rows_changed"].add(self.row0 + b)
+                force, self.queue[b] = ids[0], ids[1:]
+                if not self.queue[b]:
+                    self.block.add(b)
+            row = torch.full_like(scores[b], float("-inf"))
+            row[force] = 0.0
+            scores[b] = row
         return scores
 
 
@@ -204,6 +247,7 @@ def run_cfg(cfg, m, tok, tok_chat, rows, args):
     if cfg.get("steer"):  # COMPASS activation steering (adapters/compass.py), combined with any rules in cfg
         from adapters.compass import Steerer
         steer = Steerer(m, f"results/compass/{cfg['steer']}/compass.pt", int(cfg["band"]), float(cfg["alpha"]))
+    CALC_STATS.update(calls=0, rows_changed=set())
     try:
         res = _generate(cfg, m, tok, rows, prompts, stop, args)
     finally:
@@ -217,7 +261,9 @@ def _generate(cfg, m, tok, rows, prompts, stop, args):
     for i in range(0, len(rows), args.batch):
         enc = tok(prompts[i:i + args.batch], return_tensors="pt", padding=True, add_special_tokens=False).to("cuda")
         P = enc.input_ids.shape[1]
-        lp = LogitsProcessorList([Rules(cfg, tok, m.get_output_embeddings().weight.shape[0], P, "cuda")])
+        rules = Rules(cfg, tok, m.get_output_embeddings().weight.shape[0], P, "cuda")
+        rules.row0 = i
+        lp = LogitsProcessorList([rules])
         with torch.no_grad():
             g = m.generate(**enc, max_new_tokens=args.max_new_tokens, do_sample=False, logits_processor=lp,
                            eos_token_id=tok.eos_token_id, pad_token_id=tok.pad_token_id, **stop)
@@ -241,6 +287,7 @@ def _metrics(res, cfg, args):
            "acc_strict": sum(x["score"].get("strict_correct", False) for x in res) / n,
            "eos_rate": sum(x["eos"] for x in res) / n, "mean_tok": sum(x["n_tok"] for x in res) / n,
            "short_rate": sum(x["n_tok"] < 15 for x in res) / n, "leak_rate": sum("<|" in x["output"] for x in res) / n,
+           "calc_calls": CALC_STATS["calls"], "calc_rows": len(CALC_STATS["rows_changed"]),
            "cfg": cfg, "split": args.split, "model": args.model, "adapter": args.adapter, "n": n,
            "format": args.format, "prefix": args.prefix, "task": args.task, "instruction": args.instruction}
     return res, met
