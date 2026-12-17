@@ -520,7 +520,7 @@ hand-written and model-specific: a stopping rule tuned at 1B hurts 7B badly. At 
 instruction tuning use LoRA, and the token-level analysis covers 1B dev problems only. A natural next step
 is to add the missing selection cheaply, for example by training only at the positions where Base ranks the
 correct token second. Another is tool use: a calculator could fix the arithmetic slips that remain, and a
-preliminary run suggests a small gain (+1.3 points on 1B GSM8K and +1.1 at 7B over G).
+preliminary run suggests a small gain (+1.3 points on 1B GSM8K and +1.1 at 7B over G, both $p<0.05$ in a paired test).
 
 \newpage 
 

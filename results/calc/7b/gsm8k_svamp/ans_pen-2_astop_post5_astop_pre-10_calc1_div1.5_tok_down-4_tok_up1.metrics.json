@@ -1,0 +1,28 @@
+{
+  "acc_lenient": 0.7066666666666667,
+  "acc_strict": 0.6966666666666667,
+  "eos_rate": 0.99,
+  "mean_tok": 141.07,
+  "short_rate": 0.0,
+  "leak_rate": 0.0,
+  "calc_calls": 307,
+  "calc_rows": 167,
+  "cfg": {
+    "ans_pen": -2,
+    "astop_post": 5,
+    "astop_pre": -10,
+    "div": 1.5,
+    "tok_down": -4,
+    "tok_up": 1,
+    "calc": 1
+  },
+  "split": "svamp",
+  "model": "olmo2-7b-base",
+  "adapter": null,
+  "n": 300,
+  "format": "chat",
+  "prefix": "",
+  "task": "gsm8k",
+  "instruction": "default",
+  "seconds": 558
+}

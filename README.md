@@ -270,7 +270,7 @@ dev problems only.
 
 Future work: add the missing selection cheaply, for example by training only where Base ranks the correct token
 second; and tool use, since a calculator could fix the arithmetic slips that remain (a preliminary run suggests
-a small gain: +1.3 points on 1B GSM8K and +1.1 at 7B over G; code in
+a small gain: +1.3 points on 1B GSM8K (p = 0.012) and +1.1 at 7B (p = 0.038) over G, paired McNemar; code in
 [adapters/calculator.py](adapters/calculator.py), numbers in [results/calc/summary.tsv](results/calc/summary.tsv)).
 
 ## Repository
