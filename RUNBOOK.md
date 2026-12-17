@@ -2,7 +2,7 @@
 
 For anyone (a teammate, or a Claude session) continuing this project on a different GPU. It covers setup, the
 pending experiments with exact commands, memory needs, and the pitfalls we hit. Project context and all results
-are in [README.md](README.md); ideas to revisit at larger scale are in [SCALE_NOTES.md](misc/SCALE_NOTES.md).
+are in [README.md](misc/EXPERIMENT_LOG.md); ideas to revisit at larger scale are in [SCALE_NOTES.md](misc/SCALE_NOTES.md).
 
 Last updated: 2026-11-23.
 
@@ -188,7 +188,7 @@ test); trained 1B judge +2.2 over majority at k = 8 (only when the top-2 answers
 ## 7. 1B method exploration on another GPU machine (added 2026-11-23) — the current priority
 
 **Goal.** A training-light, 1x-inference method that moves OLMo 2 1B **SFT** (~60% on test500) toward the **RL model
-(Instruct, ~68%)**, ideally label-free. What we know (README.md): fine-tuning a LoRA on the model's own correct samples
+(Instruct, ~68%)**, ideally label-free. What we know (misc/EXPERIMENT_LOG.md): fine-tuning a LoRA on the model's own correct samples
 (RFT) works (SFT 59.8% → 63.4%; Base +5.6 on the full test, label-free +3.5); a single-token contrastive loss at fork
 tokens does not beat RFT; inference-time selectors barely beat majority vote. ReasonMaxxer (arXiv 2605.06241) reports
 that adding *negatives* at decision points roughly doubles the gain of positive-only training (= RFT) — untested on OLMo.
