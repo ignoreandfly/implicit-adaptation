@@ -269,9 +269,7 @@ the rules are hand-written and model-specific; at 7B the tuning uses LoRA; the t
 dev problems only.
 
 Future work: add the missing selection cheaply, for example by training only where Base ranks the correct token
-second; and tool use, since a calculator could fix the arithmetic slips that remain (a preliminary run suggests
-a small gain: +1.3 points on 1B GSM8K (p = 0.012) and +1.1 at 7B (p = 0.038) over G, paired McNemar; code in
-[adapters/calculator.py](adapters/calculator.py), numbers in [results/calc/summary.tsv](results/calc/summary.tsv)).
+second; and tool use, since a calculator could fix the arithmetic slips that remain.
 
 ## Repository
 
@@ -279,10 +277,9 @@ a small gain: +1.3 points on 1B GSM8K (p = 0.012) and +1.1 at 7B (p = 0.038) ove
 flowchart LR
     subgraph data["data (gitignored)"]
         T1["tasks/gsm8k.py<br/>GSM8K splits"]
-        T2["tasks/extra_data.py<br/>SVAMP, ARC"]
     end
     subgraph core["methods"]
-        RU["adapters/hewitt_rules.py<br/>rule adapter G (+ calc option)"]
+        RU["adapters/hewitt_rules.py<br/>rule adapter G"]
         CO["adapters/compass.py<br/>COMPASS baseline"]
         RT["train/response_tune.py<br/>response / instruction tuning"]
     end
@@ -295,7 +292,7 @@ flowchart LR
 ```
 
 ```
-adapters/    rule adapter G (hewitt_rules.py), calculator rule, COMPASS
+adapters/    rule adapter G (hewitt_rules.py), COMPASS
 analysis/    tables, figures, divergence / RL-delta analyses, milestone Table 2 tests
 common/      model registry (models.py), prompts, jsonl I/O
 evaluation/  generation (HF / vLLM) and metrics
@@ -322,7 +319,6 @@ misc/        explored work not in the report (forking tokens, Self-SSFT, sparse 
 | Table 4 (ablation) | `scripts/hewitt_ablation.sh` |
 | Where Base fails (Figure 4) | `analysis/divergence.py` |
 | Figure 1 | `analysis/fig_method.py` |
-| Calculator (future work) | `scripts/calc_runs.sh` |
 
 Single run of the rule adapter:
 

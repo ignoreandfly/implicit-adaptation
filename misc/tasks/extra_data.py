@@ -5,7 +5,7 @@
   data/arc/test.jsonl         ARC-Challenge test (1,172), question + lettered choices, answer = letter
   data/arc/dev.jsonl          ARC-Challenge validation (299)
 
-    python -m tasks.extra_data
+    python -m misc.tasks.extra_data
 """
 from pathlib import Path
 

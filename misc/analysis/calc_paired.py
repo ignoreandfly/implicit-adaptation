@@ -4,7 +4,7 @@ def ld(f): return {r["idx"]: r["score"]["lenient_correct"] for r in map(json.loa
 def p(b, c):
     n = b + c; k = min(b, c)
     return min(1, 2 * sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n) if n else 1
-for d in sorted(glob.glob("results/calc/*/*")):
+for d in sorted(glob.glob("misc/results/calc/*/*")):
     fs = glob.glob(d + "/*.generations.jsonl")
     g = [f for f in fs if "astop" in f and "calc1" not in f]; c = [f for f in fs if "astop" in f and "calc1" in f]
     if not g or not c: print(d, "incomplete"); continue

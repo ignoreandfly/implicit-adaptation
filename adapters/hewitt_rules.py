@@ -19,7 +19,7 @@ Rules (weights tuned on GSM8K dev only, then frozen):
                        correct answers - share among wrong answers), measured on heldout500 (GSM8K train) with the same
                        rules; the token-space version of COMPASS's first-token target (Dutta et al. 2026, Eq. 7).
   Calculator (optional, "calc") when the response ends in an arithmetic expression and "=", force the computed result
-                       (adapters/calculator.py); the model still picks the numbers and operations.
+                       (misc/adapters/calculator.py); the model still picks the numbers and operations.
   3. Diversity         -div on every token already in the response (Hewitt -1.5). Variant div_nodigit exempts
                        tokens made only of digits / arithmetic / punctuation, since math repeats them.
 
@@ -193,8 +193,8 @@ class Rules(LogitsProcessor):
         return scores
 
     def _calc(self, input_ids, scores):
-        """Force the result of a finished arithmetic expression (see adapters/calculator.py)."""
-        from adapters.calculator import result_for
+        """Force the result of a finished arithmetic expression (see misc/adapters/calculator.py)."""
+        from misc.adapters.calculator import result_for
         for b in range(input_ids.shape[0]):
             if self.queue.get(b):  # still writing a forced result
                 force = self.queue[b].pop(0)

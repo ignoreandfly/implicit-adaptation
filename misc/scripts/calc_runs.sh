@@ -4,10 +4,10 @@
 # greedy, 400 new tokens. G is rerun here so every comparison is paired on the same data and machine.
 #   setsid nohup bash scripts/calc_runs.sh > logs/calc.log 2>&1 &
 set -uo pipefail; cd "$(dirname "$0")/.."
-PY=${PY:-python}; R=results/calc
+PY=${PY:-python}; R=misc/results/calc
 G='"ans_pen":-2,"astop_post":5,"astop_pre":-10,"div":1.5,"tok_down":-4,"tok_up":1'
 run () { $PY -m adapters.hewitt_rules "$@" 2>&1 | grep -v -i "warn\|Loading"; }
-[ -f data/arc/test.jsonl ] || $PY -m tasks.extra_data
+[ -f data/arc/test.jsonl ] || $PY -m misc.tasks.extra_data
 for s in 1b 7b; do
   M=olmo2-$s-base; BS=25; [ $s = 7b ] && BS=16
   GRID="[{$G}, {$G,\"calc\":1}]"; [ $s = 1b ] && GRID="[{}, {$G}, {$G,\"calc\":1}, {\"calc\":1}]"
